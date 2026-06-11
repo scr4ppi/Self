@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan | Dein Technik-Partner & Entwickler</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Hier definieren wir unsere Farben, damit wir sie später leicht ändern können */
+        :root {
+            --bg-color: #f8fafc;        /* Ein sehr helles, sanftes Grau-Blau für den Hintergrund */
+            --text-color: #1e293b;      /* Dunkelgrau für den Text (besser lesbar als reines Schwarz) */
+            --text-light: #64748b;      /* Etwas helleres Grau für Untertitel */
+            --primary-blue: #2563eb;    /* Unser Haupt-Blau */
+            --accent-yellow: #fbbf24;   /* Unser sonniges Gelb als Akzent */
+            --card-bg: #ffffff;         /* Weiß für die Boxen */
+        }
+
+        /* Basis-Einstellungen für alle Elemente */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth; /* Sorgt für das weiche Gleiten, wenn man auf einen Link klickt */
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* WICHTIG: Das hier sorgt dafür, dass beim Klick auf Links die Überschriften nicht unter der fixierten Navigation verschwinden */
+        section {
+            padding: 6rem 2rem;
+            scroll-margin-top: 80px; 
+        }
+
+        /* --- Navigation oben --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-left: 2rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-yellow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Überschriften Design --- */
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            width: 60px;
+            height: 4px;
+            background: var(--accent-yellow);
+            display: block;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Hero Section (Das erste, was man sieht) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .highlight-blue { color: var(--primary-blue); }
+        .highlight-yellow { color: var(--accent-yellow); }
+
+        .typing-container {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            height: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Der kleine blinkende Strich beim Tipp-Effekt */
+        .typing-text::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: var(--primary-blue);
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Das sich verändernde Profilbild */
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 20px 20px 0 var(--accent-yellow);
+            transition: border-radius 0.5s ease-in-out;
+        }
+
+        .hero-image img:hover {
+            border-radius: 50%; /* Wird rund, wenn man mit der Maus drüberfährt */
+        }
+
+        /* --- Buttons (Knöpfe) --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--primary-blue);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 50px;
+            border: 2px solid var(--primary-blue);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-color);
+            border-color: var(--text-color);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-color);
+            color: white;
+            border-color: var(--text-color);
+        }
+
+        /* --- Interaktiver Über Mich Bereich (Scroll-Effekt) --- */
+        .scroll-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .sticky-visual {
+            position: sticky;
+            top: 120px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .sticky-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease;
+        }
+
+        .scroll-text-content {
+            padding-bottom: 20vh;
+        }
+
+        .text-block {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 2rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border-left: 4px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .text-block.active {
+            border-left-color: var(--accent-yellow);
+            transform: translateX(10px);
+        }
+
+        .text-block p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: var(--bg-color);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-blue);
+            border: 1px solid rgba(37, 99, 235, 0.1);
+        }
+
+        /* --- Leistungen Section --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Der blaue Hintergrund, der beim Hovern hochfährt */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--primary-blue);
+            z-index: -1;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover { transform: translateY(-10px); }
+        .service-card:hover::before { transform: scaleY(1); }
+        .service-card:hover h3, .service-card:hover p, .service-card:hover i { color: white; }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent-yellow);
+            margin-bottom: 1.5rem;
+            transition: color 0.4s ease;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Kontaktformular --- */
+        .contact {
+            text-align: center;
+            background: white;
+            border-radius: 30px;
+            padding: 4rem 2rem;
+            margin-bottom: 4rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-form {
+            max-width: 700px;
+            margin: 2rem auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background-color: var(--bg-color);
+            transition: all 0.3s ease;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .social-links {
+            margin-top: 3rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: var(--bg-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-yellow);
+            color: white;
+            transform: rotate(360deg);
+        }
+
+        /* --- Einblend-Animationen beim Runterscrollen --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.appear { opacity: 1; transform: translateY(0); }
+
+        /* --- Anpassungen für Handys und Tablets --- */
+        @media (max-width: 900px) {
+            .scroll-container { grid-template-columns: 1fr; }
+            .sticky-visual { position: relative; top: 0; height: 300px; margin-bottom: 2rem; }
+            .text-block { min-height: auto; }
+            .scroll-text-content { padding-bottom: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content { flex-direction: column; text-align: center; }
+            .hero h1 { font-size: 2.5rem; }
+            .btn-outline { margin-left: 0; margin-top: 1rem; }
+            .nav-links { display: none; } /* Hier würde später ein Burger-Menü reinkommen */
+            .form-row { flex-direction: column; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home" class="logo">Jan<span class="highlight-yellow">.</span></a>
+        <div class="nav-links">
+            <a href="#about">Über mich</a>
+            <a href="#services">Leistungen</a>
+            <a href="#contact">Kontakt</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Hey, ich bin <span class="highlight-blue">Jan</span><span class="highlight-yellow">.</span><br>Schön, dass du da bist.</h1>
+                    
+                    <div class="typing-container">
+                        <span class="typing-text" id="typewriter"></span>
+                    </div>
+                    
+                    <p style="margin-bottom: 2rem; font-size: 1.2rem; color: var(--text-light);">
+                        Technik nervt manchmal? Versteh ich total. Ich nehme dir den IT-Frust ab, drucke deine 3D-Ideen und helfe dir dabei, digitale Projekte richtig gut umzusetzen.
+                    </p>
+                    
+                    <a href="#services" class="btn">Was ich genau mache</a>
+                    <a href="#name-input" class="btn btn-outline">Direkt schreiben</a>
+                </div>
+                
+                <div class="hero-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jan - Entwickler">
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="fade-in">
+            <h2>So kann ich dir helfen</h2>
+            <div class="scroll-container">
+                
+                <div class="sticky-visual">
+                    <img id="dynamic-scroll-image" src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Technik Support">
+                </div>
+
+                <div class="scroll-text-content">
+                    
+                    <div class="text-block" data-image="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Dein Retter im Alltags-Chaos</h3>
+                        <p>Kennst du das, wenn das WLAN streikt, Windows mal wieder ein Update-Chaos anrichtet oder deine Software-Abos völlig unübersichtlich werden? Keine Sorge, ich kümmere mich darum.</p>
+                        <p>Egal ob <strong>Windows 11</strong>, <strong>Linux</strong> oder hartnäckige <strong>Verbindungsprobleme</strong>: Ich erkläre dir ohne Fachchinesisch, was los ist, löse das Problem und zeige dir oft sogar noch günstigere <strong>Alternativen</strong> auf.</p>
+                        <div class="skills">
+                            <span class="skill-tag"><i class="fab fa-windows"></i> Win / Linux</span>
+                            <span class="skill-tag"><i class="fas fa-wifi"></i> Netzwerk</span>
+                            <span class="skill-tag"><i class="fas fa-tools"></i> Fehlerbehebung</span>
+                        </div>
+                    </div>
+
+                    <div class="text-block" data-image="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Websites & Apps, die Spaß machen</h3>
+                        <p>Neben dem Support liebe ich es, Dinge von Grund auf neu zu bauen. Du hast eine Idee im Kopf? Lass uns drüber quatschen.</p>
+                        <p>Wir planen das gemeinsam, und ich baue dir eine Website oder App, die nicht nur gut aussieht, sondern auch auf dem Handy super funktioniert. Wichtig ist mir dabei, dass wir immer ehrlich und transparent kommunizieren.</p>
+                        <div class="skills">
+                            <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Mobile Apps</span>
+                            <span class="skill-tag"><i class="fas fa-laptop-code"></i> Webdesign</span>
+                        </div>
+                    </div>
+
+                    <div class="text-block" data-image="https://images.unsplash.com/photo-1631281084242-2b66236b66e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">3D-Druck & Konstruktion</h3>
+                        <p>Ich bringe Ideen nicht nur auf den Bildschirm, sondern auch in die echte Welt. Von der ersten Skizze im Slicer bis zum fertigen Objekt auf dem Druckbett.</p>
+                        <p>Egal ob du spezielle technische Accessoires, Ersatzteile oder praktische Helfer für den Alltag brauchst: Ich wähle genau das passende <strong>Filament</strong> (wie PLA, PETG oder TPU) für deine Anforderungen aus und kümmere mich um die saubere Fertigung.</p>
+                        <div class="skills">
+                            <span class="skill-tag"><i class="fas fa-cube"></i> Slicer Software</span>
+                            <span class="skill-tag"><i class="fas fa-layer-group"></i> Filament-Vielfalt</span>
+                            <span class="skill-tag"><i class="fas fa-cogs"></i> Konstruktion</span>
+                        </div>
+                    </div>
+
+                    <div class="text-block" data-image="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Ein bisschen Magie durch KI</h3>
+                        <p>Um richtig starke Ergebnisse zu liefern, hole ich mir clevere KI-Tools zur Hilfe. Keine Angst, die übernehmen nicht das Ruder – sie sind wie ein extrem fähiger Assistent.</p>
+                        <p>Dadurch können wir deine Vorstellungen viel schneller, kreativer und zukunftssicherer umsetzen. Das spart dir am Ende Zeit und Nerven.</p>
+                        <div class="skills">
+                            <span class="skill-tag"><i class="fas fa-robot"></i> AI Assisted Dev</span>
+                            <span class="skill-tag"><i class="fas fa-lightbulb"></i> Konzeptentwicklung</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="fade-in">
+            <h2>Mein Angebot für dich</h2>
+            <div class="services-grid">
+                
+                <div class="service-card">
+                    <i class="fas fa-network-wired service-icon"></i>
+                    <h3>IT-Support auf Augenhöhe</h3>
+                    <p>Drucker streikt? Netzwerk hakt? Oder du brauchst Hilfe bei der Einrichtung von Windows oder Linux? Ich helfe dir schnell und unkompliziert weiter, damit die Technik wieder läuft.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-cube service-icon"></i>
+                    <h3>3D-Druck & Konstruktion</h3>
+                    <p>Maßgeschneiderte Ersatzteile, kreative Projekte oder technische Accessoires. Ich konstruiere und drucke deine Ideen mit verschiedenen Filamenten – passend für genau deinen Anwendungsbereich.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-laptop-code service-icon"></i>
+                    <h3>Moderne Websites</h3>
+                    <p>Eine Website, die wirklich zu dir passt. Ohne Baukasten-Einheitsbrei, dafür modern, schnell und genau so aufgebaut, dass deine Kunden oder Besucher sich sofort wohlfühlen.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt service-icon"></i>
+                    <h3>Eigene App entwickeln</h3>
+                    <p>Von der ersten groben Skizze auf dem Bierdeckel bis zur fertigen App auf dem Handy. Ich nehme dich an die Hand und wir bauen dein Projekt Schritt für Schritt zusammen auf.</p>
+                </div>
+                
+                <div class="service-card">
+                    <i class="fas fa-robot service-icon"></i>
+                    <h3>Digitale Beratung</h3>
+                    <p>Lass uns schauen, wie wir deinen Alltag oder deine Arbeit mit digitalen Tools vereinfachen können. Oft gibt es clevere Alternativen oder KI-Lösungen, die richtig viel Arbeit abnehmen.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="contact" class="fade-in">
+            <div class="contact">
+                <h2>Lass uns quatschen!</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--text-light);">
+                    Egal ob du ein Ersatzteil brauchst, eine Idee für eine App hast oder einfach nur der PC brennt:<br>Schreib mir kurz, was los ist. Wir finden eine Lösung.
+                </p>
+                
+                <form class="contact-form" action="mailto:deine-email@beispiel.de" method="POST" enctype="text/plain">
+                    <div class="form-row">
+                        <input type="text" id="name-input" name="Name" placeholder="Wie heißt du?" required>
+                        <input type="email" name="Email" placeholder="Wo kann ich dir antworten? (E-Mail)" required>
+                    </div>
+                    <input type="text" name="Betreff" placeholder="Worum geht's? (z.B. 3D-Druck, WLAN kaputt...)" required>
+                    <textarea name="Nachricht" placeholder="Erzähl mir ein bisschen mehr..." required></textarea>
+                    
+                    <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">
+                        Nachricht abschicken <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+                    </button>
+                </form>
+                
+                <div class="social-links">
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="Schau dir meinen Code auf GitHub an"><i class="fab fa-github"></i></a>
+                    <a href="https://www.twitch.tv/scr4ppi" target="_blank" rel="noopener noreferrer" title="Besuch mich auf Twitch"><i class="fab fa-twitch"></i></a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" title="Lass uns auf LinkedIn vernetzen"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // --- Das Skript für den Tipp-Effekt ganz oben ---
+        const words = ["Dein Technik-Retter", "App-Entwickler", "3D-Druck Experte", "Webdesigner"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterElement = document.getElementById('typewriter');
+
+        function typeEffect() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) charIndex--;
+            else charIndex++;
+
+            typewriterElement.textContent = currentWord.substring(0, charIndex);
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000; // Pause, wenn das Wort fertig getippt ist
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length; // Springt zum nächsten Wort
+                typeSpeed = 500;
+            }
+            setTimeout(typeEffect, typeSpeed);
+        }
+        setTimeout(typeEffect, 1000);
+
+        // --- Skript für das weiche Einblenden beim Scrollen ---
+        const fadeObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(elem => fadeObserver.observe(elem));
+
+        // --- Skript für die Bilder, die sich beim Scrollen ändern ---
+        const scrollImage = document.getElementById('dynamic-scroll-image');
+        const textBlocks = document.querySelectorAll('.text-block');
+
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    textBlocks.forEach(block => block.classList.remove('active'));
+                    entry.target.classList.add('active');
+
+                    const newImageSrc = entry.target.getAttribute('data-image');
+                    
+                    if (scrollImage.src !== newImageSrc) {
+                        scrollImage.style.opacity = 0;
+                        setTimeout(() => {
+                            scrollImage.src = newImageSrc;
+                            scrollImage.style.transform = 'scale(1.05)';
+                            scrollImage.style.opacity = 1;
+                            
+                            setTimeout(() => {
+                                scrollImage.style.transform = 'scale(1)';
+                            }, 50);
+                        }, 300);
+                    }
+                }
+            });
+        }, { 
+            // Dieser Wert bestimmt, wann das nächste Bild ausgelöst wird (hier etwa in der Mitte des Bildschirms)
+            rootMargin: '-40% 0px -40% 0px' 
+        });
+
+        textBlocks.forEach(block => imageObserver.observe(block));
+    </script>
+</body>
+</html>
