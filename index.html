@@ -547,18 +547,21 @@
                     Egal ob du ein Ersatzteil brauchst, eine Idee für eine App hast oder einfach nur der PC brennt:<br>Schreib mir kurz, was los ist. Wir finden eine Lösung.
                 </p>
                 
-                <form class="contact-form" action="mailto:deine-email@beispiel.de" method="POST" enctype="text/plain">
-                    <div class="form-row">
-                        <input type="text" id="name-input" name="Name" placeholder="Wie heißt du?" required>
-                        <input type="email" name="Email" placeholder="Wo kann ich dir antworten? (E-Mail)" required>
-                    </div>
-                    <input type="text" name="Betreff" placeholder="Worum geht's? (z.B. 3D-Druck, WLAN kaputt...)" required>
-                    <textarea name="Nachricht" placeholder="Erzähl mir ein bisschen mehr..." required></textarea>
-                    
-                    <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">
-                        Nachricht abschicken <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
-                    </button>
-                </form>
+               <form class="contact-form" action="https://formspree.io/f/DEINE_FORMULAR_ID" method="POST">
+    
+    <input type="text" name="_gotcha" style="display:none">
+
+    <div class="form-row">
+        <input type="text" id="name-input" name="Name" placeholder="Wie heißt du?" required>
+        <input type="email" name="Email" placeholder="Wo kann ich dir antworten? (E-Mail)" required>
+    </div>
+    <input type="text" name="Betreff" placeholder="Worum geht's? (z.B. 3D-Druck, WLAN kaputt...)" required>
+    <textarea name="Nachricht" placeholder="Erzähl mir ein bisschen mehr..." required></textarea>
+    
+    <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">
+        Nachricht abschicken <i class="fas fa-paper-plane" style="margin-left: 10px;"></i>
+    </button>
+</form>
                 
                 <div class="social-links">
                     <a href="https://github.com/" target="_blank" rel="noopener noreferrer" title="Schau dir meinen Code auf GitHub an"><i class="fab fa-github"></i></a>
