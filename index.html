@@ -3,26 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jan | Dein Technik-Partner & Entwickler</title>
+    <title>Jan | Webentwickler & Technik-Partner</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Hier definieren wir unsere Farben, damit wir sie später leicht ändern können */
+        /* CSS-Variablen für das helle Standard-Design */
         :root {
-            --bg-color: #f8fafc;        /* Ein sehr helles, sanftes Grau-Blau für den Hintergrund */
-            --text-color: #1e293b;      /* Dunkelgrau für den Text (besser lesbar als reines Schwarz) */
-            --text-light: #64748b;      /* Etwas helleres Grau für Untertitel */
-            --primary-blue: #2563eb;    /* Unser Haupt-Blau */
-            --accent-yellow: #fbbf24;   /* Unser sonniges Gelb als Akzent */
-            --card-bg: #ffffff;         /* Weiß für die Boxen */
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --text-light: #64748b;
+            --primary-blue: #2563eb;
+            --accent-yellow: #fbbf24;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --border-color: #e2e8f0;
         }
 
-        /* Basis-Einstellungen für alle Elemente */
+        /* Automatischer Dark Mode je nach Systemeinstellung */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #0f172a;
+                --text-color: #f1f5f9;
+                --text-light: #94a3b8;
+                --primary-blue: #3b82f6;
+                --accent-yellow: #f59e0b;
+                --card-bg: #1e293b;
+                --nav-bg: rgba(15, 23, 42, 0.95);
+                --border-color: #334155;
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            scroll-behavior: smooth; /* Sorgt für das weiche Gleiten, wenn man auf einen Link klickt */
+            scroll-behavior: smooth;
         }
 
         body {
@@ -30,20 +45,20 @@
             color: var(--text-color);
             line-height: 1.6;
             overflow-x: hidden;
+            transition: background-color 0.3s, color 0.3s;
         }
 
-        /* WICHTIG: Das hier sorgt dafür, dass beim Klick auf Links die Überschriften nicht unter der fixierten Navigation verschwinden */
         section {
             padding: 6rem 2rem;
             scroll-margin-top: 80px; 
         }
 
-        /* --- Navigation oben --- */
+        /* --- Navigation --- */
         nav {
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.95);
+            background: var(--nav-bg);
             backdrop-filter: blur(10px);
             padding: 1rem 2rem;
             display: flex;
@@ -51,6 +66,7 @@
             align-items: center;
             z-index: 1000;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: background-color 0.3s;
         }
 
         .logo {
@@ -77,7 +93,6 @@
             margin: 0 auto;
         }
 
-        /* --- Überschriften Design --- */
         h2 {
             font-size: 2.5rem;
             margin-bottom: 3rem;
@@ -95,7 +110,7 @@
             border-radius: 2px;
         }
 
-        /* --- Hero Section (Das erste, was man sieht) --- */
+        /* --- Hero Section --- */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -132,7 +147,6 @@
             margin-bottom: 2rem;
         }
 
-        /* Der kleine blinkende Strich beim Tipp-Effekt */
         .typing-text::after {
             content: '|';
             animation: blink 1s step-end infinite;
@@ -141,7 +155,6 @@
 
         @keyframes blink { 50% { opacity: 0; } }
 
-        /* Das sich verändernde Profilbild */
         .hero-image {
             flex: 1;
             min-width: 300px;
@@ -158,10 +171,10 @@
         }
 
         .hero-image img:hover {
-            border-radius: 50%; /* Wird rund, wenn man mit der Maus drüberfährt */
+            border-radius: 50%;
         }
 
-        /* --- Buttons (Knöpfe) --- */
+        /* --- Buttons --- */
         .btn {
             display: inline-block;
             padding: 1rem 2rem;
@@ -191,11 +204,11 @@
 
         .btn-outline:hover {
             background-color: var(--text-color);
-            color: white;
+            color: var(--bg-color);
             border-color: var(--text-color);
         }
 
-        /* --- Interaktiver Über Mich Bereich (Scroll-Effekt) --- */
+        /* --- Interaktiver Über Mich Bereich --- */
         .scroll-container {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -230,7 +243,7 @@
             justify-content: center;
             margin-bottom: 2rem;
             padding: 2rem;
-            background: white;
+            background: var(--card-bg);
             border-radius: 20px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.03);
             border-left: 4px solid transparent;
@@ -264,6 +277,48 @@
             border: 1px solid rgba(37, 99, 235, 0.1);
         }
 
+        /* --- Portfolio / Beispiele Section --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .portfolio-info {
+            padding: 1.5rem;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-blue);
+        }
+
+        .portfolio-info p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
         /* --- Leistungen Section --- */
         .services-grid {
             display: grid;
@@ -284,7 +339,6 @@
             flex-direction: column;
         }
 
-        /* Der blaue Hintergrund, der beim Hovern hochfährt */
         .service-card::before {
             content: '';
             position: absolute;
@@ -315,7 +369,7 @@
         /* --- Kontaktformular --- */
         .contact {
             text-align: center;
-            background: white;
+            background: var(--card-bg);
             border-radius: 30px;
             padding: 4rem 2rem;
             margin-bottom: 4rem;
@@ -339,18 +393,19 @@
         .contact-form input, .contact-form textarea {
             width: 100%;
             padding: 1rem 1.5rem;
-            border: 2px solid #e2e8f0;
+            border: 2px solid var(--border-color);
             border-radius: 12px;
             font-size: 1rem;
             font-family: inherit;
             background-color: var(--bg-color);
+            color: var(--text-color);
             transition: all 0.3s ease;
         }
 
         .contact-form input:focus, .contact-form textarea:focus {
             outline: none;
             border-color: var(--primary-blue);
-            background-color: white;
+            background-color: var(--card-bg);
             box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
         }
 
@@ -386,7 +441,7 @@
             transform: rotate(360deg);
         }
 
-        /* --- Einblend-Animationen beim Runterscrollen --- */
+        /* --- Animationen --- */
         .fade-in {
             opacity: 0;
             transform: translateY(30px);
@@ -394,7 +449,7 @@
         }
         .fade-in.appear { opacity: 1; transform: translateY(0); }
 
-        /* --- Anpassungen für Handys und Tablets --- */
+        /* --- Media Queries --- */
         @media (max-width: 900px) {
             .scroll-container { grid-template-columns: 1fr; }
             .sticky-visual { position: relative; top: 0; height: 300px; margin-bottom: 2rem; }
@@ -406,7 +461,7 @@
             .hero-content { flex-direction: column; text-align: center; }
             .hero h1 { font-size: 2.5rem; }
             .btn-outline { margin-left: 0; margin-top: 1rem; }
-            .nav-links { display: none; } /* Hier würde später ein Burger-Menü reinkommen */
+            .nav-links { display: none; }
             .form-row { flex-direction: column; gap: 1.5rem; }
         }
     </style>
@@ -417,6 +472,7 @@
         <a href="#home" class="logo">Jan<span class="highlight-yellow">.</span></a>
         <div class="nav-links">
             <a href="#about">Über mich</a>
+            <a href="#portfolio">Projekte</a>
             <a href="#services">Leistungen</a>
             <a href="#contact">Kontakt</a>
         </div>
@@ -434,72 +490,92 @@
                     </div>
                     
                     <p style="margin-bottom: 2rem; font-size: 1.2rem; color: var(--text-light);">
-                        Technik nervt manchmal? Versteh ich total. Ich nehme dir den IT-Frust ab, drucke deine 3D-Ideen und helfe dir dabei, digitale Projekte richtig gut umzusetzen.
+                        Ich baue moderne, blitzschnelle Websites, die genau zu dir passen. Und wenn die Technik streikt oder du eine 3D-Druck-Idee hast, bin ich ebenfalls dein Ansprechpartner.
                     </p>
                     
-                    <a href="#services" class="btn">Was ich genau mache</a>
-                    <a href="#name-input" class="btn btn-outline">Direkt schreiben</a>
+                    <a href="#portfolio" class="btn">Meine Projekte</a>
+                    <a href="#contact" class="btn btn-outline">Direkt schreiben</a>
                 </div>
                 
                 <div class="hero-image fade-in">
-                    <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jan - Entwickler">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jan - Webentwickler">
                 </div>
             </div>
         </section>
 
         <section id="about" class="fade-in">
-            <h2>So kann ich dir helfen</h2>
+            <h2>Dein digitaler Auftritt</h2>
             <div class="scroll-container">
                 
                 <div class="sticky-visual">
-                    <img id="dynamic-scroll-image" src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Technik Support">
+                    <img id="dynamic-scroll-image" src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Webdesign">
                 </div>
 
                 <div class="scroll-text-content">
                     
-                    <div class="text-block" data-image="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
-                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Dein Retter im Alltags-Chaos</h3>
-                        <p>Kennst du das, wenn das WLAN streikt, Windows mal wieder ein Update-Chaos anrichtet oder deine Software-Abos völlig unübersichtlich werden? Keine Sorge, ich kümmere mich darum.</p>
-                        <p>Egal ob <strong>Windows 11</strong>, <strong>Linux</strong> oder hartnäckige <strong>Verbindungsprobleme</strong>: Ich erkläre dir ohne Fachchinesisch, was los ist, löse das Problem und zeige dir oft sogar noch günstigere <strong>Alternativen</strong> auf.</p>
+                    <div class="text-block" data-image="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Websites, die überzeugen</h3>
+                        <p>Ein guter erster Eindruck ist entscheidend. Ich gestalte und entwickle moderne Websites, die nicht nur gut aussehen, sondern deine Besucher direkt ansprechen und auf dem Smartphone perfekt funktionieren.</p>
+                        <p>Dabei setze ich auf sauberen HTML/CSS-Code statt überladener Baukästen – für maximale Freiheit im Design.</p>
                         <div class="skills">
-                            <span class="skill-tag"><i class="fab fa-windows"></i> Win / Linux</span>
-                            <span class="skill-tag"><i class="fas fa-wifi"></i> Netzwerk</span>
-                            <span class="skill-tag"><i class="fas fa-tools"></i> Fehlerbehebung</span>
+                            <span class="skill-tag"><i class="fab fa-html5"></i> HTML / CSS</span>
+                            <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Responsive Design</span>
+                            <span class="skill-tag"><i class="fas fa-paint-brush"></i> UI/UX</span>
                         </div>
                     </div>
 
-                    <div class="text-block" data-image="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
-                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Websites & Apps, die Spaß machen</h3>
-                        <p>Neben dem Support liebe ich es, Dinge von Grund auf neu zu bauen. Du hast eine Idee im Kopf? Lass uns drüber quatschen.</p>
-                        <p>Wir planen das gemeinsam, und ich baue dir eine Website oder App, die nicht nur gut aussieht, sondern auch auf dem Handy super funktioniert. Wichtig ist mir dabei, dass wir immer ehrlich und transparent kommunizieren.</p>
+                    <div class="text-block" data-image="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Technik, die einfach funktioniert</h3>
+                        <p>Neben dem Coden bin ich dein Retter im IT-Alltag. Ob streikendes WLAN, Windows-Probleme oder Software-Einrichtung: Ich erkläre dir ohne Fachchinesisch, was los ist, und löse das Problem.</p>
                         <div class="skills">
-                            <span class="skill-tag"><i class="fas fa-mobile-alt"></i> Mobile Apps</span>
-                            <span class="skill-tag"><i class="fas fa-laptop-code"></i> Webdesign</span>
+                            <span class="skill-tag"><i class="fab fa-windows"></i> Win / Linux</span>
+                            <span class="skill-tag"><i class="fas fa-wifi"></i> Netzwerk</span>
                         </div>
                     </div>
 
                     <div class="text-block" data-image="https://images.unsplash.com/photo-1631281084242-2b66236b66e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
-                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">3D-Druck & Konstruktion</h3>
-                        <p>Ich bringe Ideen nicht nur auf den Bildschirm, sondern auch in die echte Welt. Von der ersten Skizze im Slicer bis zum fertigen Objekt auf dem Druckbett.</p>
-                        <p>Egal ob du spezielle technische Accessoires, Ersatzteile oder praktische Helfer für den Alltag brauchst: Ich wähle genau das passende <strong>Filament</strong> (wie PLA, PETG oder TPU) für deine Anforderungen aus und kümmere mich um die saubere Fertigung.</p>
+                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">3D-Druck (Mein Nebenprojekt)</h3>
+                        <p>Digitale Welten sind super, aber manchmal braucht man Dinge zum Anfassen. Wenn du kleine Ersatzteile, Halterungen oder Prototypen brauchst, werfe ich gerne meinen 3D-Drucker für dich an.</p>
                         <div class="skills">
-                            <span class="skill-tag"><i class="fas fa-cube"></i> Slicer Software</span>
-                            <span class="skill-tag"><i class="fas fa-layer-group"></i> Filament-Vielfalt</span>
-                            <span class="skill-tag"><i class="fas fa-cogs"></i> Konstruktion</span>
-                        </div>
-                    </div>
-
-                    <div class="text-block" data-image="https://images.unsplash.com/photo-1677442136019-21780ecad995?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">
-                        <h3 style="color: var(--primary-blue); margin-bottom: 1rem; font-size: 1.5rem;">Ein bisschen Magie durch KI</h3>
-                        <p>Um richtig starke Ergebnisse zu liefern, hole ich mir clevere KI-Tools zur Hilfe. Keine Angst, die übernehmen nicht das Ruder – sie sind wie ein extrem fähiger Assistent.</p>
-                        <p>Dadurch können wir deine Vorstellungen viel schneller, kreativer und zukunftssicherer umsetzen. Das spart dir am Ende Zeit und Nerven.</p>
-                        <div class="skills">
-                            <span class="skill-tag"><i class="fas fa-robot"></i> AI Assisted Dev</span>
-                            <span class="skill-tag"><i class="fas fa-lightbulb"></i> Konzeptentwicklung</span>
+                            <span class="skill-tag"><i class="fas fa-cube"></i> Prototyping</span>
+                            <span class="skill-tag"><i class="fas fa-layer-group"></i> Filament-Druck</span>
                         </div>
                     </div>
 
                 </div>
+            </div>
+        </section>
+
+        <!-- NEU: Portfolio Section -->
+        <section id="portfolio" class="fade-in">
+            <h2>Design Beispiele</h2>
+            <p style="text-align: center; margin-top: -2rem; margin-bottom: 3rem; color: var(--text-light);">So könnte dein nächstes Projekt aussehen.</p>
+            <div class="portfolio-grid">
+                
+                <div class="portfolio-card">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Corporate Website" class="portfolio-img">
+                    <div class="portfolio-info">
+                        <h3>Corporate Website</h3>
+                        <p>Klare Strukturen und seriöses Design für Unternehmen, Praxen oder Kanzleien. Optimiert für schnelle Ladezeiten.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Landingpage" class="portfolio-img">
+                    <div class="portfolio-info">
+                        <h3>Event Landingpage</h3>
+                        <p>Fokus auf Conversion: Ein modernes, zielgerichtetes Design, um Anmeldungen oder Verkäufe zu maximieren.</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <img src="https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Portfolio Seite" class="portfolio-img">
+                    <div class="portfolio-info">
+                        <h3>Kreativ-Portfolio</h3>
+                        <p>Auffällig, kreativ und einzigartig. Perfekt für Fotografen, Künstler und Freelancer, die ihre Arbeit zeigen wollen.</p>
+                    </div>
+                </div>
+
             </div>
         </section>
 
@@ -508,33 +584,27 @@
             <div class="services-grid">
                 
                 <div class="service-card">
-                    <i class="fas fa-network-wired service-icon"></i>
-                    <h3>IT-Support auf Augenhöhe</h3>
-                    <p>Drucker streikt? Netzwerk hakt? Oder du brauchst Hilfe bei der Einrichtung von Windows oder Linux? Ich helfe dir schnell und unkompliziert weiter, damit die Technik wieder läuft.</p>
-                </div>
-
-                <div class="service-card">
-                    <i class="fas fa-cube service-icon"></i>
-                    <h3>3D-Druck & Konstruktion</h3>
-                    <p>Maßgeschneiderte Ersatzteile, kreative Projekte oder technische Accessoires. Ich konstruiere und drucke deine Ideen mit verschiedenen Filamenten – passend für genau deinen Anwendungsbereich.</p>
-                </div>
-
-                <div class="service-card">
                     <i class="fas fa-laptop-code service-icon"></i>
-                    <h3>Moderne Websites</h3>
-                    <p>Eine Website, die wirklich zu dir passt. Ohne Baukasten-Einheitsbrei, dafür modern, schnell und genau so aufgebaut, dass deine Kunden oder Besucher sich sofort wohlfühlen.</p>
+                    <h3>Webentwicklung</h3>
+                    <p>Maßgeschneiderte HTML/CSS Websites. Modern, responsiv und genau auf deine Zielgruppe zugeschnitten – ganz ohne langsame Pagebuilder.</p>
                 </div>
 
                 <div class="service-card">
-                    <i class="fas fa-mobile-alt service-icon"></i>
-                    <h3>Eigene App entwickeln</h3>
-                    <p>Von der ersten groben Skizze auf dem Bierdeckel bis zur fertigen App auf dem Handy. Ich nehme dich an die Hand und wir bauen dein Projekt Schritt für Schritt zusammen auf.</p>
+                    <i class="fas fa-paint-roller service-icon"></i>
+                    <h3>Redesign</h3>
+                    <p>Deine aktuelle Website sieht aus wie aus dem Jahr 2010? Ich verpasse ihr einen modernen Anstrich und optimiere sie für Smartphones.</p>
+                </div>
+
+                <div class="service-card">
+                    <i class="fas fa-network-wired service-icon"></i>
+                    <h3>IT-Support</h3>
+                    <p>Drucker streikt? Netzwerk hakt? Ich helfe dir schnell und unkompliziert weiter, damit die Technik wieder flüssig läuft.</p>
                 </div>
                 
                 <div class="service-card">
-                    <i class="fas fa-robot service-icon"></i>
-                    <h3>Digitale Beratung</h3>
-                    <p>Lass uns schauen, wie wir deinen Alltag oder deine Arbeit mit digitalen Tools vereinfachen können. Oft gibt es clevere Alternativen oder KI-Lösungen, die richtig viel Arbeit abnehmen.</p>
+                    <i class="fas fa-cube service-icon"></i>
+                    <h3>3D-Druck Service</h3>
+                    <p>Konstruktion und Fertigung von maßgeschneiderten Ersatzteilen oder Halterungen im FDM-Verfahren für deinen speziellen Anwendungsbereich.</p>
                 </div>
 
             </div>
@@ -542,9 +612,9 @@
 
         <section id="contact" class="fade-in">
             <div class="contact">
-                <h2>Lass uns quatschen!</h2>
+                <h2>Lass uns dein Projekt starten!</h2>
                 <p style="font-size: 1.2rem; margin-bottom: 2rem; color: var(--text-light);">
-                    Egal ob du ein Ersatzteil brauchst, eine Idee für eine App hast oder einfach nur der PC brennt:<br>Schreib mir kurz, was los ist. Wir finden eine Lösung.
+                    Egal ob neue Website, Redesign oder technische Hilfe:<br>Schreib mir kurz, was du vorhast.
                 </p>
                 
                <form class="contact-form" action="https://formspree.io/f/DEINE_FORMULAR_ID" method="POST">
@@ -555,7 +625,7 @@
         <input type="text" id="name-input" name="Name" placeholder="Wie heißt du?" required>
         <input type="email" name="Email" placeholder="Wo kann ich dir antworten? (E-Mail)" required>
     </div>
-    <input type="text" name="Betreff" placeholder="Worum geht's? (z.B. 3D-Druck, WLAN kaputt...)" required>
+    <input type="text" name="Betreff" placeholder="Worum geht's? (z.B. Neue Website, Redesign...)" required>
     <textarea name="Nachricht" placeholder="Erzähl mir ein bisschen mehr..." required></textarea>
     
     <button type="submit" class="btn" style="width: 100%; font-size: 1.2rem; padding: 1.2rem;">
@@ -574,7 +644,7 @@
 
     <script>
         // --- Das Skript für den Tipp-Effekt ganz oben ---
-        const words = ["Dein Technik-Retter", "App-Entwickler", "3D-Druck Experte", "Webdesigner"];
+        const words = ["Webentwickler", "UI/UX Designer", "Dein Technik-Retter", "3D-Druck Nerd"];
         let wordIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
@@ -589,11 +659,11 @@
             let typeSpeed = isDeleting ? 50 : 100;
 
             if (!isDeleting && charIndex === currentWord.length) {
-                typeSpeed = 2000; // Pause, wenn das Wort fertig getippt ist
+                typeSpeed = 2000; 
                 isDeleting = true;
             } else if (isDeleting && charIndex === 0) {
                 isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length; // Springt zum nächsten Wort
+                wordIndex = (wordIndex + 1) % words.length; 
                 typeSpeed = 500;
             }
             setTimeout(typeEffect, typeSpeed);
@@ -639,7 +709,6 @@
                 }
             });
         }, { 
-            // Dieser Wert bestimmt, wann das nächste Bild ausgelöst wird (hier etwa in der Mitte des Bildschirms)
             rootMargin: '-40% 0px -40% 0px' 
         });
 
