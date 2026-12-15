@@ -1,96 +1,114 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  JAN — DIGITALE VISITENKARTE (WEBDESIGN, APPS & IT-TECHNIK)
+  JAN | WEBDESIGN, APPS & ENTWICKLUNG
   =============================================================================
-  Schlanker Aufbau aus 3 übersichtlichen Dateien:
-  1. index.html  -> Die digitale Visitenkarte (Vorderseite, Rückseite & Modals)
-  2. stil.css    -> Design, 3D-Karten-Effekt, Hell-/Dunkelmodus & Mobil-Layout
-  3. skript.js   -> Interaktive Funktionen (3D-Wenden, JSON-Ansicht, vCard-Download,
-                    Referenz-Vorschau, Kontaktformular & Strg+K Terminal)
+  Aufbau des Projekts (alles sauber getrennt & auf Deutsch kommentiert):
+  1. index.html  -> Seitenstruktur, Texte, neues SVG-Logo & Formular
+  2. stil.css    -> Komplettes Design (Hell- & automatischer Dunkelmodus)
+  3. skript.js   -> Typewriter-Effekt, automatische Dunkelmodus-Erkennung,
+                    interaktive 3D-Visitenkarte, Scroll-Fokus & Kontakt-Prüfung
+  4. bilder/     -> Lokale Vorschaubilder für Portfolio & Fokus-Bereich
 
-  SCHNELL ANPASSEN:
-  - Texte & Formspree-ID änderst du direkt hier in index.html.
-  - Kontaktdaten (vCard), Leistungs-Kurztexte & Referenzen stehen ganz oben in skript.js.
-  - Farben änderst du zentral ganz oben in stil.css.
+  TIPP ZUM ANPASSEN:
+  - Texte & Überschriften änderst du direkt hier in index.html.
+  - Farben für Hell- und Dunkelmodus stehen zentral ganz oben in stil.css.
+  - Typewriter-Wörter, vCard-Daten & Referenzen stehen ganz oben in skript.js.
   =============================================================================
 -->
-<html lang="de" data-thema="hell">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Titel & Beschreibung für Suchmaschinen und Messenger-Vorschauen -->
-    <title>Jan — Digitale Visitenkarte | Webdesign, Apps &amp; IT</title>
-    <meta name="description" content="Digitale Visitenkarte von Jan — Webdesign, mobile Apps und verlässliche IT-Lösungen. Direkt, pfeilschnell und handgecodet.">
+    <!-- Titel & SEO-Beschreibung -->
+    <title>Jan | Webdesign, Apps &amp; Entwicklung</title>
+    <meta name="description" content="Dein Partner für moderne Websites, mobile Apps und IT-Support. Handgecodet, blitzschnell und übersichtlich — von Jan.">
     <meta name="author" content="Jan">
-    <meta name="theme-color" content="#f3f2ee">
+    <meta name="theme-color" content="#f8fafc" id="meta-thema-farbe">
 
-    <!-- Open-Graph für saubere Link-Karten bei WhatsApp, LinkedIn & Co. -->
-    <meta property="og:title" content="Jan — Webdesign, Apps &amp; IT-Technik">
-    <meta property="og:description" content="Digitale Visitenkarte: Schnelle Websites, mobile Apps und verlässlicher IT-Support ohne Baukasten.">
+    <!-- Open-Graph für saubere Link-Vorschauen -->
+    <meta property="og:title" content="Jan | Webdesign, Apps &amp; Entwicklung">
+    <meta property="og:description" content="Moderne, blitzschnelle Websites, mobile Apps und verlässlicher IT-Support — persönlich und ohne Baukasten.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
 
-    <!-- Passendes Browser-Tab-Favicon mit dem neuen Jan-Logo -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%23111317'/%3E%3Cpath d='M13 18L17.5 13.5' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M23.5 14H29V27.5C29 31.64 25.64 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34.5' cy='33.5' r='3.5' fill='%233b7bff'/%3E%3C/svg%3E">
+    <!-- Neues geometrisches Jan-Logo als Browser-Tab-Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%230f172a'/%3E%3Cpath d='M13 18L17.5 13.5' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M23.5 14H29V27.5C29 31.64 25.64 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34.5' cy='33.5' r='3.5' fill='%232563eb'/%3E%3C/svg%3E">
 
-    <!-- Klare technische Schriftarten: Space Grotesk + JetBrains Mono -->
+    <!--
+        SOFORTIGE AUTOMATISCHE DUNKELMODUS-ERKENNUNG (vor dem ersten Zeichnen!)
+        Verhindert kurzes weißes Aufblitzen, wenn das Gerät im Dunkelmodus ist.
+        1. Prüft zuerst, ob der Besucher das Thema manuell umgeschaltet hat.
+        2. Sonst wird automatisch die System-Einstellung (prefers-color-scheme) genutzt.
+    -->
+    <script>
+        (function () {
+            try {
+                var gespeichert = localStorage.getItem('jan_thema_wahl');
+                var systemDunkel = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var startThema = (gespeichert === 'dunkel' || gespeichert === 'hell')
+                    ? gespeichert
+                    : (systemDunkel ? 'dunkel' : 'hell');
+                document.documentElement.setAttribute('data-thema', startThema);
+                document.documentElement.setAttribute('data-thema-modus', gespeichert ? 'manuell' : 'auto');
+            } catch (e) {
+                document.documentElement.setAttribute('data-thema', 'hell');
+            }
+        })();
+    </script>
+
+    <!-- Schriftarten: Outfit (wie in deiner Vorlage) + JetBrains Mono (für technische Details) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Eigenes Stylesheet -->
     <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-    <!-- Feine haptische Papier-/Metall-Textur für natürliche Oberflächentiefe -->
+    <!-- Feine haptische Oberflächentextur über den Hintergrund (rein optisch) -->
     <div class="oberflaechen-textur" aria-hidden="true"></div>
 
     <!-- =======================================================================
-         SCHMALE KOPFZEILE: LOGO LINKS, WERKZEUGE RECHTS
+         SCHWEBENDE GLAS-NAVIGATION (mit neuem Logo & automatischem Theme-Toggle)
          ======================================================================= -->
-    <header class="kopfzeile">
-        <div class="kopfzeile-innen">
-            <!-- Neues Vektor-Logo + Markenname -->
-            <a href="#karte" class="marke" aria-label="Jan — Start">
-                <svg class="logo-signet logo-klein" viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
+    <header class="nav-wrapper">
+        <nav class="haupt-nav" aria-label="Hauptnavigation">
+            <!-- Neues geometrisches Jan-Logo + Markenname -->
+            <a href="#start" class="logo" aria-label="Jan — Zurück nach oben">
+                <svg class="logo-signet" viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
                     <rect x="1.5" y="1.5" width="45" height="45" rx="12" class="logo-flaeche"/>
                     <path d="M13 18L17.5 13.5" class="logo-detail" stroke-width="2.3" stroke-linecap="round"/>
                     <path d="M23.5 14H29V27.5C29 31.6421 25.6421 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9"
                           class="logo-strich" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
                     <circle cx="34.5" cy="33.5" r="3.4" class="logo-punkt"/>
                 </svg>
-                <span class="marke-text">Jan<span class="marke-akzent">.</span></span>
+                <span class="logo-text">Jan<span class="logo-punkt-text">.</span></span>
             </a>
 
-            <!-- Kompakte Werkzeug-Buttons -->
-            <div class="kopf-werkzeuge">
-                <!-- Entwickler-Konsole (Strg+K) -->
-                <button
-                    type="button"
-                    id="knopf-konsole"
-                    class="werkzeug-knopf"
-                    title="Entwickler-Konsole öffnen (Strg+K)"
-                    aria-label="Entwickler-Konsole öffnen"
-                >
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <polyline points="4 17 10 11 4 5"></polyline>
-                        <line x1="12" y1="19" x2="20" y2="19"></line>
-                    </svg>
-                    <kbd class="kuerzel">Strg K</kbd>
-                </button>
+            <!-- Navigationslinks -->
+            <div class="nav-links">
+                <a href="#fokus">Fokus</a>
+                <a href="#projekte">Projekte</a>
+                <a href="#leistungen">Leistungen</a>
+                <a href="#kontakt">Kontakt</a>
+            </div>
 
-                <!-- Hell-/Dunkelmodus Umschalter -->
+            <!-- Rechte Werkzeuge: Theme-Umschalter (Auto/Hell/Dunkel) & Mobiles Menü -->
+            <div class="nav-aktionen">
                 <button
                     type="button"
                     id="knopf-thema"
-                    class="werkzeug-knopf symbol-knopf"
-                    title="Hell- / Dunkelmodus wechseln"
-                    aria-label="Farbschema zwischen Hell und Dunkel wechseln"
+                    class="nav-symbol-knopf"
+                    aria-label="Hell- oder Dunkelmodus wechseln"
+                    title="Farbschema wechseln (erkennt System-Einstellung automatisch)"
                 >
+                    <!-- Mond: im hellen Modus sichtbar -->
                     <svg class="symbol-mond" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
+                    <!-- Sonne: im dunklen Modus sichtbar -->
                     <svg class="symbol-sonne" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="12" cy="12" r="5"></circle>
                         <line x1="12" y1="1" x2="12" y2="3"></line>
@@ -103,303 +121,399 @@
                         <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
                     </svg>
                 </button>
+
+                <!-- Mobiler Menü-Knopf (nur auf Smartphones sichtbar) -->
+                <button
+                    type="button"
+                    id="knopf-mobilmenue"
+                    class="nav-symbol-knopf mobil-nur"
+                    aria-expanded="false"
+                    aria-controls="mobil-menue"
+                    aria-label="Menü öffnen"
+                >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                </button>
             </div>
+        </nav>
+
+        <!-- Mobiles Ausklapp-Menü -->
+        <div id="mobil-menue" class="mobil-menue" hidden>
+            <a href="#fokus" class="mobil-link">Fokus</a>
+            <a href="#projekte" class="mobil-link">Projekte</a>
+            <a href="#leistungen" class="mobil-link">Leistungen</a>
+            <a href="#kontakt" class="mobil-link">Kontakt</a>
         </div>
     </header>
 
-    <!-- =======================================================================
-         HAUPTBEREICH: DIE INTERAKTIVE 3D-VISITENKARTE
-         ======================================================================= -->
-    <main class="buehne" id="karte">
+    <main>
+        <!-- ===================================================================
+             ABSCHNITT 1: HERO (Links: Botschaft + Typewriter | Rechts: 3D-Visitenkarte)
+             Verbindet deine vertraute Hero-Struktur mit der interaktiven 3D-Karte.
+             =================================================================== -->
+        <section class="hero" id="start">
+            <div class="hero-inhalt">
+                <!-- Linke Spalte: Überschrift, Typewriter-Effekt & Buttons -->
+                <div class="hero-text einblenden">
+                    <h1>
+                        Dein Partner für<br>
+                        <span class="akzent-text">Web &amp; Technik.</span>
+                    </h1>
 
-        <!-- Umschalter über der Karte: Edle Visitenkarte ODER Live-Code-Ansicht (JSON) -->
-        <div class="ansicht-schalter" role="tablist" aria-label="Darstellung der Visitenkarte wählen">
-            <button type="button" class="ansicht-knopf aktiv" role="tab" aria-selected="true" id="modus-karte" data-ansicht="karte">
-                Visitenkarte
-            </button>
-            <button type="button" class="ansicht-knopf" role="tab" aria-selected="false" id="modus-code" data-ansicht="code">
-                Code-Ansicht (JSON)
-            </button>
-        </div>
+                    <!-- Klassischer Typewriter-Effekt aus deiner Vorlage -->
+                    <div class="schreibmaschine-zeile" aria-live="polite">
+                        Ich bin <span id="schreibmaschine">Webdesigner.</span>
+                    </div>
 
-        <!-- 3D-Perspektiv-Rahmen für die wendbare Visitenkarte -->
-        <section class="karten-perspektive" id="karten-perspektive" aria-label="Digitale Visitenkarte von Jan">
-            <div class="karten-koerper" id="karten-koerper">
+                    <p class="hero-beschreibung">
+                        Egal ob professioneller Firmenauftritt, Landingpage, mobile App oder IT-Support.
+                        Ich entwickle moderne, blitzschnelle Lösungen — direkt und ohne überladene Baukästen.
+                    </p>
 
-                <!-- ===========================================================
-                     VORDERSEITE DER VISITENKARTE
-                     =========================================================== -->
-                <article class="karten-seite karten-vorderseite" id="karten-vorderseite">
-                    <!-- Subtiler Lichtreflex, der dem Mauszeiger über die Karte folgt -->
-                    <div class="karten-lichtglanz" id="karten-lichtglanz" aria-hidden="true"></div>
+                    <div class="knopf-gruppe">
+                        <a href="#projekte" class="knopf knopf-primaer">
+                            <span>Projekte ansehen</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                        <a href="#kontakt" class="knopf knopf-umriss">Lass uns schreiben</a>
+                    </div>
+                </div>
 
-                    <!-- Ansicht A: Normale, ruhige Visitenkarten-Oberfläche -->
-                    <div class="karten-inhalt" id="ansicht-visitenkarte">
-                        <!-- Obere Zeile: Großes Logo, Name & ruhiger Status -->
-                        <div class="karten-kopf">
-                            <div class="identitaet">
-                                <svg class="logo-signet logo-gross" viewBox="0 0 48 48" width="54" height="54" fill="none" aria-label="Logo von Jan">
-                                    <rect x="1.5" y="1.5" width="45" height="45" rx="13" class="logo-flaeche"/>
-                                    <path d="M13 18L17.5 13.5" class="logo-detail" stroke-width="2.2" stroke-linecap="round"/>
-                                    <path d="M23.5 14H29V27.5C29 31.6421 25.6421 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9"
-                                          class="logo-strich logo-animiert" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <circle cx="34.5" cy="33.5" r="3.4" class="logo-punkt"/>
-                                </svg>
-                                <div>
-                                    <h1 class="karten-name">Jan<span class="marke-akzent">.</span></h1>
-                                    <p class="karten-rolle">Webdesign · Mobile Apps · IT-Technik</p>
+                <!-- Rechte Spalte: Interaktive 3D-Visitenkarte mit Maus-Lichtglanz & QR-Rückseite -->
+                <div class="visitenkarte-buehne einblenden" id="visitenkarte-buehne">
+                    <div class="visitenkarte-koerper" id="visitenkarte-koerper">
+
+                        <!-- VORDERSEITE: Kompakte, haptische Tech-Visitenkarte -->
+                        <div class="karte-seite karte-vorn" id="karte-vorn">
+                            <div class="karte-glanz" id="karte-glanz" aria-hidden="true"></div>
+
+                            <div class="karte-kopf">
+                                <div class="karte-marke">
+                                    <svg class="logo-signet" viewBox="0 0 48 48" width="46" height="46" fill="none" aria-label="Jan Logo">
+                                        <rect x="1.5" y="1.5" width="45" height="45" rx="12" class="logo-flaeche"/>
+                                        <path d="M13 18L17.5 13.5" class="logo-detail" stroke-width="2.2" stroke-linecap="round"/>
+                                        <path d="M23.5 14H29V27.5C29 31.6421 25.6421 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9"
+                                              class="logo-strich logo-animiert" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="34.5" cy="33.5" r="3.4" class="logo-punkt"/>
+                                    </svg>
+                                    <div>
+                                        <strong>Jan<span class="logo-punkt-text">.</span></strong>
+                                        <span>Web · Apps · IT-Support</span>
+                                    </div>
+                                </div>
+                                <span class="karte-kennung">DIGITALE KARTE</span>
+                            </div>
+
+                            <!-- Echte Live-Kennzahlen dieser Website (beweisen technischen Anspruch) -->
+                            <div class="karte-werte">
+                                <div class="karte-wert">
+                                    <strong id="messwert-ladezeit">-- ms</strong>
+                                    <span>Echte Ladezeit</span>
+                                </div>
+                                <div class="karte-wert">
+                                    <strong>0 KB</strong>
+                                    <span>Baukasten</span>
+                                </div>
+                                <div class="karte-wert">
+                                    <strong id="messwert-thema">Auto</strong>
+                                    <span>Farbschema</span>
                                 </div>
                             </div>
 
-                            <div class="karten-status">
-                                <span class="status-label">Erste Anlaufstelle</span>
-                                <span class="status-wert">Antwort &lt; 24 h</span>
+                            <!-- Visitenkarten-Aktionen: vCard herunterladen oder Karte umdrehen -->
+                            <div class="karte-fuss">
+                                <button type="button" class="karte-aktion" id="knopf-vcard">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg>
+                                    <span>Kontakt (.vcf)</span>
+                                </button>
+                                <button type="button" class="karte-aktion karte-aktion-primaer" id="knopf-karte-wenden">
+                                    <span>QR-Code &amp; Info ↻</span>
+                                </button>
                             </div>
                         </div>
 
-                        <!-- Ein einziger klarer Kernsatz statt langer Absätze -->
-                        <p class="karten-leitspruch">
-                            Schnelle Websites, mobile Apps und saubere IT — maßgeschneidert, modern und ohne langsamen Baukasten.
-                        </p>
-
-                        <!-- 4 kompakte Fokus-Chips: Klick zeigt einen knackigen Satz direkt darunter -->
-                        <div class="fokus-bereich">
-                            <div class="fokus-chips" role="tablist" aria-label="Leistungsschwerpunkte">
-                                <button type="button" class="fokus-chip aktiv" role="tab" aria-selected="true" data-thema-id="web" id="chip-web">Webdesign</button>
-                                <button type="button" class="fokus-chip" role="tab" aria-selected="false" data-thema-id="app" id="chip-app">Mobile Apps</button>
-                                <button type="button" class="fokus-chip" role="tab" aria-selected="false" data-thema-id="speed" id="chip-speed">Redesign &amp; Speed</button>
-                                <button type="button" class="fokus-chip" role="tab" aria-selected="false" data-thema-id="it" id="chip-it">Hosting &amp; IT</button>
+                        <!-- RÜCKSEITE: Echter scannbarer QR-Code + Entwickler-Kurzprofil -->
+                        <div class="karte-seite karte-hinten" id="karte-hinten" aria-hidden="true">
+                            <div class="karte-hinten-kopf">
+                                <span class="karte-kennung">SCANNEN &amp; TEILEN</span>
+                                <button type="button" class="karte-aktion" id="knopf-karte-zurueck">↺ Vorderseite</button>
                             </div>
-                            <p class="fokus-kurzinfo" id="fokus-kurzinfo" aria-live="polite">
-                                Handgecodete Firmen- und Privatseiten in sauberem HTML, CSS &amp; JS — blitzschnell und mobil optimiert.
-                            </p>
+
+                            <div class="karte-hinten-inhalt">
+                                <!-- Echter, nach ISO/IEC 18004 verifizierter QR-Code für https://scr4ppi.github.io/Self/ -->
+                                <div class="qr-rahmen" title="QR-Code für https://scr4ppi.github.io/Self/">
+                                    <svg viewBox="0 0 33 33" width="116" height="116" shape-rendering="crispEdges" role="img" aria-label="Scannbarer QR-Code zu Jans Website">
+                                        <rect width="33" height="33" fill="#ffffff"/>
+                                        <path fill="#0f172a" d="M2 2h7v1h-7zM16 2h1v1h-1zM19 2h4v1h-4zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM15 3h1v1h-1zM20 3h2v1h-2zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM13 5h3v1h-3zM18 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h3v1h-3zM15 6h1v1h-1zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM14 7h1v1h-1zM16 7h4v1h-4zM21 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM13 9h1v1h-1zM17 9h1v1h-1zM19 9h4v1h-4zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h4v1h-4zM18 10h2v1h-2zM26 10h1v1h-1zM29 10h1v1h-1zM4 11h1v1h-1zM6 11h2v1h-2zM9 11h1v1h-1zM14 11h2v1h-2zM17 11h2v1h-2zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h4v1h-4zM8 12h2v1h-2zM13 12h1v1h-1zM16 12h4v1h-4zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h3v1h-3zM2 13h2v1h-2zM5 13h2v1h-2zM10 13h1v1h-1zM13 13h1v1h-1zM15 13h2v1h-2zM18 13h4v1h-4zM23 13h1v1h-1zM29 13h1v1h-1zM3 14h4v1h-4zM8 14h2v1h-2zM11 14h1v1h-1zM16 14h2v1h-2zM19 14h7v1h-7zM27 14h1v1h-1zM29 14h2v1h-2zM5 15h2v1h-2zM10 15h1v1h-1zM13 15h2v1h-2zM16 15h2v1h-2zM22 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM30 15h1v1h-1zM2 16h9v1h-9zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM2 17h1v1h-1zM4 17h1v1h-1zM11 17h2v1h-2zM17 17h1v1h-1zM19 17h5v1h-5zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM4 18h2v1h-2zM7 18h2v1h-2zM12 18h3v1h-3zM18 18h1v1h-1zM23 18h3v1h-3zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h4v1h-4zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM7 20h5v1h-5zM14 20h1v1h-1zM16 20h5v1h-5zM25 20h1v1h-1zM29 20h2v1h-2zM3 21h1v1h-1zM5 21h1v1h-1zM9 21h4v1h-4zM14 21h3v1h-3zM18 21h4v1h-4zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h4v1h-4zM21 22h6v1h-6zM10 23h2v1h-2zM13 23h1v1h-1zM16 23h2v1h-2zM19 23h1v1h-1zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM11 24h1v1h-1zM15 24h1v1h-1zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h2v1h-2zM18 25h3v1h-3zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h2v1h-2zM14 26h1v1h-1zM17 26h3v1h-3zM22 26h5v1h-5zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM13 27h1v1h-1zM22 27h2v1h-2zM25 27h2v1h-2zM28 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h5v1h-5zM18 28h1v1h-1zM21 28h2v1h-2zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h2v1h-2zM21 29h2v1h-2zM24 29h1v1h-1zM26 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h3v1h-3zM18 30h2v1h-2zM21 30h2v1h-2zM26 30h2v1h-2zM29 30h2v1h-2z"/>
+                                    </svg>
+                                </div>
+
+                                <div class="karte-hinten-text">
+                                    <strong>Direkt erreichbar</strong>
+                                    <p>Scanne den Code für dein Smartphone oder speichere mich direkt als Kontakt.</p>
+                                    <a href="#kontakt" class="karte-link" id="karte-zu-kontakt">Nachricht senden →</a>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Direkte Aktionsleiste unten auf der Visitenkarte -->
-                        <div class="karten-aktionen">
-                            <button type="button" class="knopf knopf-primaer" id="knopf-nachricht">
-                                <span>Nachricht schreiben</span>
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </button>
-
-                            <button type="button" class="knopf knopf-sekundaer" id="knopf-vcard">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                    <polyline points="7 10 12 15 17 10"></polyline>
-                                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                                </svg>
-                                <span>Kontakt (.vcf)</span>
-                            </button>
-
-                            <button type="button" class="knopf knopf-ghost" id="knopf-wenden-vor" title="Rückseite mit QR-Code & Kontakt anzeigen">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <polyline points="23 4 23 10 17 10"></polyline>
-                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-                                </svg>
-                                <span>QR &amp; Rückseite</span>
-                            </button>
-                        </div>
                     </div>
-
-                    <!-- Ansicht B: Live-Code-Ansicht der Visitenkarte (für Technik-Begeisterte) -->
-                    <div class="karten-code-ansicht" id="ansicht-code" hidden>
-                        <div class="code-kopf">
-                            <span class="code-datei">jan-visitenkarte.json</span>
-                            <button type="button" class="code-kopieren" id="knopf-json-kopieren">Kopieren</button>
-                        </div>
-                        <pre class="code-inhalt"><code id="json-ausgabe"></code></pre>
-                        <div class="code-fuss">
-                            <span>Live-Ausgabe · Zero-Framework HTML/CSS/JS</span>
-                            <button type="button" class="text-knopf" id="knopf-code-zu-kontakt">Direkt anfragen →</button>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ===========================================================
-                     RÜCKSEITE DER VISITENKARTE (3D-FLIP)
-                     Kurzes Kontaktformular links + Echter scannbarer QR-Code rechts
-                     =========================================================== -->
-                <article class="karten-seite karten-rueckseite" id="karten-rueckseite" aria-hidden="true">
-                    <div class="rueckseite-kopf">
-                        <div class="rueckseite-titelgruppe">
-                            <span class="rueckseite-tag">Direkt-Kontakt</span>
-                            <h2>Kurz schreiben</h2>
-                        </div>
-                        <button type="button" class="knopf knopf-ghost knopf-klein" id="knopf-wenden-zurueck">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <polyline points="1 4 1 10 7 10"></polyline>
-                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
-                            </svg>
-                            <span>Vorderseite</span>
-                        </button>
-                    </div>
-
-                    <div class="rueckseite-raster">
-                        <!-- Linke Seite: Kompaktes Kontaktformular (Formspree) -->
-                        <!--
-                            HINWEIS FÜR JAN:
-                            Ersetze "DEINE_FORMULAR_ID" durch deine echte Formspree-ID,
-                            damit Anfragen direkt in deinem Postfach landen.
-                        -->
-                        <form
-                            id="kontakt-formular"
-                            class="kontakt-formular"
-                            action="https://formspree.io/f/DEINE_FORMULAR_ID"
-                            method="POST"
-                            novalidate
-                        >
-                            <!-- Unsichtbares Spam-Schutzfeld -->
-                            <input type="text" name="_gotcha" class="versteckt" tabindex="-1" autocomplete="off">
-
-                            <div class="formular-doppel">
-                                <input type="text" id="eingabe-name" name="Name" placeholder="Dein Name *" autocomplete="name" required>
-                                <input type="email" id="eingabe-email" name="Email" placeholder="Deine E-Mail *" autocomplete="email" required>
-                            </div>
-                            <textarea id="eingabe-nachricht" name="Nachricht" rows="3" placeholder="Worum geht es? (Website, App, IT-Frage...) *" required></textarea>
-
-                            <div id="formular-meldung" class="formular-meldung" role="status" aria-live="polite" hidden></div>
-
-                            <button type="submit" class="knopf knopf-primaer knopf-voll" id="knopf-absenden">
-                                <span>Absenden</span>
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                                </svg>
-                            </button>
-                        </form>
-
-                        <!-- Rechte Seite: Echter scannbarer QR-Code + Direkt-Profile -->
-                        <div class="qr-spalte">
-                            <div class="qr-box" title="QR-Code für https://scr4ppi.github.io/Self/">
-                                <!-- Echter, nach ISO/IEC 18004 (Version 3-M) erzeugter & verifizierter QR-Code -->
-                                <svg viewBox="0 0 33 33" width="128" height="128" shape-rendering="crispEdges" role="img" aria-label="Scannbarer QR-Code zu dieser digitalen Visitenkarte">
-                                    <rect width="33" height="33" fill="#ffffff"/>
-                                    <path fill="#111317" d="M2 2h7v1h-7zM16 2h1v1h-1zM19 2h4v1h-4zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h3v1h-3zM15 3h1v1h-1zM20 3h2v1h-2zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM13 5h3v1h-3zM18 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h3v1h-3zM15 6h1v1h-1zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM14 7h1v1h-1zM16 7h4v1h-4zM21 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM13 9h1v1h-1zM17 9h1v1h-1zM19 9h4v1h-4zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h4v1h-4zM18 10h2v1h-2zM26 10h1v1h-1zM29 10h1v1h-1zM4 11h1v1h-1zM6 11h2v1h-2zM9 11h1v1h-1zM14 11h2v1h-2zM17 11h2v1h-2zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h4v1h-4zM8 12h2v1h-2zM13 12h1v1h-1zM16 12h4v1h-4zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h3v1h-3zM2 13h2v1h-2zM5 13h2v1h-2zM10 13h1v1h-1zM13 13h1v1h-1zM15 13h2v1h-2zM18 13h4v1h-4zM23 13h1v1h-1zM29 13h1v1h-1zM3 14h4v1h-4zM8 14h2v1h-2zM11 14h1v1h-1zM16 14h2v1h-2zM19 14h7v1h-7zM27 14h1v1h-1zM29 14h2v1h-2zM5 15h2v1h-2zM10 15h1v1h-1zM13 15h2v1h-2zM16 15h2v1h-2zM22 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM30 15h1v1h-1zM2 16h9v1h-9zM15 16h1v1h-1zM19 16h1v1h-1zM22 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM2 17h1v1h-1zM4 17h1v1h-1zM11 17h2v1h-2zM17 17h1v1h-1zM19 17h5v1h-5zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM4 18h2v1h-2zM7 18h2v1h-2zM12 18h3v1h-3zM18 18h1v1h-1zM23 18h3v1h-3zM27 18h1v1h-1zM29 18h2v1h-2zM3 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h4v1h-4zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM7 20h5v1h-5zM14 20h1v1h-1zM16 20h5v1h-5zM25 20h1v1h-1zM29 20h2v1h-2zM3 21h1v1h-1zM5 21h1v1h-1zM9 21h4v1h-4zM14 21h3v1h-3zM18 21h4v1h-4zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h2v1h-2zM16 22h4v1h-4zM21 22h6v1h-6zM10 23h2v1h-2zM13 23h1v1h-1zM16 23h2v1h-2zM19 23h1v1h-1zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM11 24h1v1h-1zM15 24h1v1h-1zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h2v1h-2zM18 25h3v1h-3zM22 25h1v1h-1zM26 25h2v1h-2zM30 25h1v1h-1zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h2v1h-2zM14 26h1v1h-1zM17 26h3v1h-3zM22 26h5v1h-5zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM13 27h1v1h-1zM22 27h2v1h-2zM25 27h2v1h-2zM28 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h5v1h-5zM18 28h1v1h-1zM21 28h2v1h-2zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM14 29h1v1h-1zM16 29h1v1h-1zM18 29h2v1h-2zM21 29h2v1h-2zM24 29h1v1h-1zM26 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h3v1h-3zM18 30h2v1h-2zM21 30h2v1h-2zM26 30h2v1h-2zM29 30h2v1h-2z"/>
-                                </svg>
-                            </div>
-                            <span class="qr-hinweis">Scannen &amp; teilen</span>
-
-                            <!-- Direkt-Links -->
-                            <div class="profil-links">
-                                <a href="https://github.com/scr4ppi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
-                                <a href="https://www.twitch.tv/scr4ppi" target="_blank" rel="noopener noreferrer" aria-label="Twitch">Twitch</a>
-                                <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
+                </div>
             </div>
         </section>
 
         <!-- ===================================================================
-             KOMPAKTE ZUSATZ-LEISTE UNTER DER KARTE
-             Zeigt ohne Textflut: 3 anklickbare Referenzen + echte Live-Werte
+             ABSCHNITT 2: FOKUS (Kompakte 2-Spalten-Ansicht mit Bildwechsel)
+             Klick oder Scrollen hebt den passenden Bereich hervor.
              =================================================================== -->
-        <section class="zusatz-leiste" aria-label="Ausgewählte Referenzen und technische Kennwerte">
-            <!-- Linke Kachel: 3 kompakte Referenz-Links (öffnen das Bild-Modal bei Klick) -->
-            <div class="zusatz-box">
-                <span class="zusatz-label">Ausgewählte Arbeiten</span>
-                <div class="referenz-reihe">
-                    <button type="button" class="referenz-knopf" data-referenz="corporate" id="ref-corporate">
-                        <span>B2B Corporate</span>
-                        <span class="pfeil" aria-hidden="true">↗</span>
-                    </button>
-                    <button type="button" class="referenz-knopf" data-referenz="portfolio" id="ref-portfolio">
-                        <span>Fotografie-Portfolio</span>
-                        <span class="pfeil" aria-hidden="true">↗</span>
-                    </button>
-                    <button type="button" class="referenz-knopf" data-referenz="mobile-app" id="ref-app">
-                        <span>Smart-Energie App</span>
-                        <span class="pfeil" aria-hidden="true">↗</span>
-                    </button>
-                </div>
-            </div>
+        <section id="fokus" class="abschnitt einblenden">
+            <span class="abschnitt-tag">Fokus</span>
+            <h2>Webdesign für jeden Bedarf</h2>
 
-            <!-- Rechte Kachel: Echte Live-Performance dieser Visitenkarte -->
-            <div class="zusatz-box">
-                <span class="zusatz-label">Live gemessen</span>
-                <div class="telemetrie-reihe">
-                    <div class="telemetrie-punkt">
-                        <strong id="messwert-ladezeit">-- ms</strong>
-                        <span>Ladezeit</span>
-                    </div>
-                    <div class="telemetrie-punkt">
-                        <strong>0 KB</strong>
-                        <span>Frameworks</span>
-                    </div>
-                    <div class="telemetrie-punkt">
-                        <strong id="messwert-fps">60 FPS</strong>
-                        <span>Live-Grafik</span>
-                    </div>
+            <div class="fokus-raster">
+                <!-- Linke Spalte: 3 kompakte Fokus-Karten -->
+                <div class="fokus-liste">
+                    <article class="fokus-karte aktiv" tabindex="0" data-bild="bilder/projekt-corporate.jpg" data-bild-alt="Moderne B2B Firmenwebsite">
+                        <h3>Für Unternehmen &amp; Firmen</h3>
+                        <p>Dein digitaler Erstkontakt muss sitzen. Ich baue klare Corporate Websites und Landingpages mit schnellen Ladezeiten.</p>
+                        <div class="stichworte">
+                            <span>Corporate Design</span>
+                            <span>Landingpages</span>
+                            <span>SEO-Optimiert</span>
+                        </div>
+                    </article>
+
+                    <article class="fokus-karte" tabindex="0" data-bild="bilder/projekt-portfolio.jpg" data-bild-alt="Minimalistisches Fotografie-Portfolio">
+                        <h3>Für Private Projekte &amp; Vereine</h3>
+                        <p>Ob Portfolio, Blog oder Vereinsseite: smarte, bezahlbare Lösungen ohne überladene Baukästen — leicht zu pflegen.</p>
+                        <div class="stichworte">
+                            <span>Portfolios</span>
+                            <span>Blogs</span>
+                            <span>Vereinsseiten</span>
+                        </div>
+                    </article>
+
+                    <article class="fokus-karte" tabindex="0" data-bild="bilder/projekt-mobile-app.jpg" data-bild-alt="Mobile App für iOS und Android">
+                        <h3>Mobile Apps &amp; Tech-Support</h3>
+                        <p>Intuitive Apps für iOS und Android sowie verlässliche Hilfe bei Hosting, Domains, E-Mail und IT-Setup.</p>
+                        <div class="stichworte">
+                            <span>App-Entwicklung</span>
+                            <span>Hosting-Setup</span>
+                            <span>IT-Support</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Rechte Spalte: Mitlaufendes Vorschaubild -->
+                <div class="fokus-vorschau">
+                    <img id="fokus-bild" src="bilder/projekt-corporate.jpg" alt="Moderne B2B Firmenwebsite">
                 </div>
             </div>
         </section>
 
+        <!-- ===================================================================
+             ABSCHNITT 3: AUSGEWÄHLTE ARBEITEN (Klick öffnet Großansicht)
+             =================================================================== -->
+        <section id="projekte" class="abschnitt einblenden">
+            <span class="abschnitt-tag">Showcase</span>
+            <h2>Ausgewählte Arbeiten</h2>
+
+            <div class="projekte-raster">
+                <article class="projekt-karte" tabindex="0" data-projekt="corporate">
+                    <div class="projekt-bild-box">
+                        <img src="bilder/projekt-corporate.jpg" alt="B2B Corporate Website">
+                    </div>
+                    <div class="projekt-info">
+                        <h3>B2B Corporate Site</h3>
+                        <p>Performance-optimierte Firmenwebsite für den Mittelstand mit klarem Anfrage-Pfad und schnellem HTML.</p>
+                    </div>
+                </article>
+
+                <article class="projekt-karte" tabindex="0" data-projekt="portfolio">
+                    <div class="projekt-bild-box">
+                        <img src="bilder/projekt-portfolio.jpg" alt="Privates Fotografie-Portfolio">
+                    </div>
+                    <div class="projekt-info">
+                        <h3>Privates Fotografie-Portfolio</h3>
+                        <p>Ein modernes, minimalistisches Design für Kreative, um visuelle Arbeiten ruhig in Szene zu setzen.</p>
+                    </div>
+                </article>
+
+                <article class="projekt-karte" tabindex="0" data-projekt="mobile-app">
+                    <div class="projekt-bild-box">
+                        <img src="bilder/projekt-mobile-app.jpg" alt="Native Mobile App">
+                    </div>
+                    <div class="projekt-info">
+                        <h3>Native Mobile App</h3>
+                        <p>Ein intuitives Interface für eine mobile Anwendung, konzipiert und entwickelt für iOS und Android.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             ABSCHNITT 4: LEISTUNGEN (4 klare Kernbereiche)
+             =================================================================== -->
+        <section id="leistungen" class="abschnitt einblenden">
+            <span class="abschnitt-tag">Services</span>
+            <h2>Was ich für dich tun kann</h2>
+
+            <div class="leistungen-raster">
+                <article class="leistung-karte">
+                    <div class="leistung-symbol" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3>Webdesign (HTML/CSS)</h3>
+                    <p>Maßgeschneiderte Webseiten für Firmen und Privatpersonen. Responsiv, modern und pfeilschnell.</p>
+                </article>
+
+                <article class="leistung-karte">
+                    <div class="leistung-symbol" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                            <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3>App-Entwicklung</h3>
+                    <p>Du willst auf die Smartphones deiner Kunden? Ich baue deine App von der ersten Idee bis zum Launch.</p>
+                </article>
+
+                <article class="leistung-karte">
+                    <div class="leistung-symbol" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 20h9"></path>
+                            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                        </svg>
+                    </div>
+                    <h3>Redesign &amp; Pflege</h3>
+                    <p>Frischer Anstrich für deine bestehende Seite. Ich modernisiere Layout, Ladezeit und Handy-Ansicht.</p>
+                </article>
+
+                <article class="leistung-karte">
+                    <div class="leistung-symbol" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
+                    <h3>Hosting &amp; Support</h3>
+                    <p>Domains, E-Mail-Einrichtung oder Server-Frust? Ich übernehme das technische Setup für dich.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             ABSCHNITT 5: KONTAKT (Zentrierte Kontakt-Karte mit Formspree)
+             =================================================================== -->
+        <section id="kontakt" class="abschnitt einblenden">
+            <div class="kontakt-karte">
+                <div class="kontakt-kopf">
+                    <span class="abschnitt-tag">Kontakt</span>
+                    <h2>Projekt im Kopf?</h2>
+                    <p>Schreib mir einfach, was du vorhast — egal ob Firmenwebsite, privater Blog, neue App oder IT-Frage.</p>
+                </div>
+
+                <!--
+                    WICHTIG FÜR JAN:
+                    Ersetze "DEINE_FORMULAR_ID" im action-Attribut durch deine echte Formspree-ID,
+                    damit Anfragen direkt in deinem Postfach ankommen.
+                -->
+                <form
+                    id="kontakt-formular"
+                    class="kontakt-formular"
+                    action="https://formspree.io/f/DEINE_FORMULAR_ID"
+                    method="POST"
+                    novalidate
+                >
+                    <!-- Unsichtbarer Spam-Schutz für Formspree -->
+                    <input type="text" name="_gotcha" class="versteckt" tabindex="-1" autocomplete="off">
+
+                    <div class="formular-reihe">
+                        <input type="text" id="eingabe-name" name="Name" placeholder="Dein Name" autocomplete="name" required>
+                        <input type="email" id="eingabe-email" name="Email" placeholder="Deine E-Mail" autocomplete="email" required>
+                    </div>
+                    <input type="text" id="eingabe-betreff" name="Betreff" placeholder="Worum geht's? (Webdesign, App, IT...)" required>
+                    <textarea id="eingabe-nachricht" name="Nachricht" placeholder="Erzähl mir kurz von deiner Idee..." required></textarea>
+
+                    <!-- Status-Meldung bei Prüfung / Versand -->
+                    <div id="formular-meldung" class="formular-meldung" role="status" aria-live="polite" hidden></div>
+
+                    <button type="submit" class="knopf knopf-primaer knopf-voll" id="knopf-absenden">
+                        <span>Absenden</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Soziale Profile -->
+                <div class="social-links">
+                    <a href="https://github.com/scr4ppi" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profil">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.42.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.twitch.tv/scr4ppi" target="_blank" rel="noopener noreferrer" aria-label="Twitch Kanal">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M4.265 3 3 6.236v13.223h4.502V21l2.531 1.541h2.532l2.11-2.082h3.375L21 17.51V3H4.265zm15.047 13.662-2.813 2.813h-4.502l-2.391 2.391v-2.391H5.953V4.688h13.359v11.974zM15.375 7.5h1.688v5.062h-1.688V7.5zm-4.5 0h1.688v5.062h-1.688V7.5z"/>
+                        </svg>
+                    </a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profil">
+                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.59c0-1.33-.02-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95V21h-4V9z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Dezente Fußzeile -->
     <footer class="fusszeile">
-        <span>&copy; <span id="aktuelles-jahr">2026</span> Jan · Handgecodet</span>
-        <button type="button" class="text-knopf" id="fuss-konsole">Tipp: Strg + K für Konsole</button>
+        <p>&copy; <span id="aktuelles-jahr">2026</span> Jan — Handgecodet mit HTML, CSS &amp; JavaScript.</p>
     </footer>
 
     <!-- =======================================================================
-         MODAL 1: KOMPAKTE REFERENZ-VORSCHAU (BEI KLICK AUF EINE ARBEIT)
+         PROJEKT-VORSCHAU-MODAL (Öffnet sich beim Klick auf eine Projektkarte)
          ======================================================================= -->
-    <div id="referenz-modal" class="modal-hintergrund" role="dialog" aria-modal="true" aria-labelledby="ref-modal-titel" hidden>
-        <div class="modal-fenster modal-referenz">
+    <div id="projekt-modal" class="modal-hintergrund" role="dialog" aria-modal="true" aria-labelledby="modal-titel" hidden>
+        <div class="modal-fenster">
             <div class="modal-kopf">
                 <div>
-                    <span class="modal-tag" id="ref-modal-tag">Webdesign</span>
-                    <h3 id="ref-modal-titel">Referenz</h3>
+                    <span class="abschnitt-tag modal-tag" id="modal-tag">Showcase</span>
+                    <h3 id="modal-titel">Projekt</h3>
                 </div>
-                <button type="button" class="werkzeug-knopf symbol-knopf" id="ref-modal-schliessen" aria-label="Vorschau schließen">
+                <button type="button" class="nav-symbol-knopf" id="modal-schliessen" aria-label="Vorschau schließen">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
                 </button>
             </div>
-
-            <div class="ref-bild-rahmen">
-                <img id="ref-modal-bild" src="bilder/projekt-corporate.jpg" alt="Referenz-Vorschau">
+            <div class="modal-bild-rahmen">
+                <img id="modal-bild" src="bilder/projekt-corporate.jpg" alt="Projektvorschau">
             </div>
-
-            <div class="ref-modal-fuss">
-                <p id="ref-modal-text"></p>
-                <button type="button" class="knopf knopf-primaer knopf-klein" id="ref-modal-anfragen">
+            <div class="modal-fuss">
+                <p id="modal-beschreibung"></p>
+                <button type="button" class="knopf knopf-primaer knopf-kompakt" id="modal-anfragen">
                     Ähnliches anfragen
                 </button>
             </div>
-        </div>
-    </div>
-
-    <!-- =======================================================================
-         MODAL 2: KOMPAKTE ENTWICKLER-KONSOLE (STRG+K)
-         Verstecktes Technik-Highlight für neugierige Kunden
-         ======================================================================= -->
-    <div id="konsole-modal" class="modal-hintergrund" role="dialog" aria-modal="true" aria-labelledby="konsole-titel" hidden>
-        <div class="modal-fenster modal-konsole">
-            <div class="konsole-kopf">
-                <span id="konsole-titel">jan-konsole · v3.0</span>
-                <button type="button" class="konsole-zu" id="konsole-schliessen" aria-label="Konsole schließen">Esc</button>
-            </div>
-            <div id="konsole-ausgabe" class="konsole-ausgabe" aria-live="polite"></div>
-            <form id="konsole-formular" class="konsole-zeile">
-                <label for="konsole-eingabe" class="konsole-prompt">gast@jan:~$</label>
-                <input
-                    type="text"
-                    id="konsole-eingabe"
-                    class="konsole-eingabe"
-                    placeholder="hilfe, skills, kontakt, vcard, wenden, thema..."
-                    autocomplete="off"
-                    spellcheck="false"
-                >
-            </form>
         </div>
     </div>
 

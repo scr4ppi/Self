@@ -1,129 +1,140 @@
 /* =============================================================================
-   STIL.CSS — DESIGN FÜR JANS DIGITALE VISITENKARTE
+   STIL.CSS — DESIGN FÜR JANS WEBSITE (HELL- & AUTOMATISCHER DUNKELMODUS)
    =============================================================================
-   Übersichtlicher Aufbau:
-   1. Zentrale Farb- & Schriftvariablen (Hell-Modus & Dunkel-Modus)
-   2. Grundlayout, Haptik-Textur & Logo-Styling
-   3. Schmale Kopfzeile
-   4. 3D-Visitenkarte (Vorderseite, Lichtglanz, JSON-Ansicht & Flip-Rückseite)
-   5. Kompakte Zusatz-Leiste (Referenzen & Live-Telemetrie) & Fußzeile
-   6. Modals (Referenz-Vorschau & Entwickler-Konsole)
-   7. Responsive Anpassungen (Smartphone)
+   Aufbau dieser Datei:
+   1. Farben & Variablen (:root für Hell-Modus + automatischer Dunkelmodus)
+   2. Grundregeln, Typografie, Textur & Logo-Styling
+   3. Schwebende Glas-Navigation (Pill-Nav) & Mobiles Menü
+   4. Hero-Bereich (Typewriter links + interaktive 3D-Visitenkarte rechts)
+   5. Fokus-Bereich (3 Karten + mitlaufendes Vorschaubild)
+   6. Portfolio (Ausgewählte Arbeiten) & Vorschau-Modal
+   7. Leistungen (4 Kernbereiche)
+   8. Kontaktformular, Social-Links & Fußzeile
+   9. Einblend-Animationen & Responsive-Anpassungen (Tablet & Smartphone)
    ============================================================================= */
 
 
 /* =============================================================================
-   1. ZENTRALE FARB- & SCHRIFTVARIABLEN
+   1. FARBEN & VARIABLEN (ZENTRAL ANPASSBAR)
+   Standard ist der freundliche helle Stil deiner Vorlage.
+   Sobald das Betriebssystem im Dunkelmodus ist (oder umgeschaltet wird),
+   greift automatisch der dunkle Schiefer-Modus darunter.
    ============================================================================= */
 :root {
-    /* --- Hell-Modus (Warmes Architektur-Porzellan) --- */
-    --hintergrund: #f3f2ee;
+    --hintergrund: #f8fafc;               /* Sanftes, helles Grau-Blau */
+    --text: #0f172a;                      /* Tiefes Schiefer-Schwarz */
+    --text-hell: #475569;                 /* Klar lesbarer Sekundärtext */
+    --primaer: #2563eb;                   /* Strahlendes, professionelles Blau */
+    --primaer-hover: #1d4ed8;             /* Etwas tieferes Blau beim Hover */
+    --primaer-sanft: rgba(37, 99, 235, 0.09);
+    --erfolg: #059669;
+    --erfolg-sanft: rgba(5, 150, 105, 0.11);
+    --fehler: #dc2626;
+
     --karte: #ffffff;
-    --karte-sekundaer: #eae8e1;
-    --text: #111317;
-    --text-gedaempft: #4f5664;
-    --text-leise: #747c8b;
+    --nav-hintergrund: rgba(255, 255, 255, 0.88);
+    --rahmen: #e2e8f0;
+    --rahmen-stark: #cbd5e1;
+    --hover-flaeche: #f1f5f9;
 
-    /* --- Akzent & Status --- */
-    --akzent: #1652f0;
-    --akzent-hover: #0e3fc4;
-    --akzent-sanft: rgba(22, 82, 240, 0.10);
-    --erfolg: #0e8a5f;
-    --erfolg-sanft: rgba(14, 138, 95, 0.11);
-    --fehler: #c62828;
-
-    /* --- Code- & Konsolen-Flächen --- */
-    --code-hintergrund: #12151b;
-    --code-kopf: #191d26;
-    --code-text: #e6ebf3;
-    --code-schluessel: #7da6ff;
-    --code-wert: #5ad4a6;
-    --code-kommentar: #7e889b;
-
-    /* --- Logo-Farben --- */
-    --logo-flaeche: #111317;
+    /* Logo-Farben (Hell-Modus) */
+    --logo-flaeche: #0f172a;
     --logo-strich: #ffffff;
-    --logo-detail: #7e889b;
-    --logo-punkt: #3b7bff;
+    --logo-detail: #64748b;
+    --logo-punkt: #3b82f6;
 
-    /* --- Linien, Schatten & Lichtglanz --- */
-    --rahmen: rgba(17, 19, 23, 0.10);
-    --rahmen-stark: rgba(17, 19, 23, 0.19);
-    --schatten-karte: 0 2px 6px rgba(17, 19, 23, 0.05),
-                      0 24px 54px rgba(17, 19, 23, 0.09);
-    --schatten-leise: 0 1px 3px rgba(17, 19, 23, 0.04),
-                      0 10px 24px rgba(17, 19, 23, 0.04);
+    /* Tiefe & Lichtglanz */
+    --schatten-nav: 0 6px 24px rgba(15, 23, 42, 0.06);
+    --schatten-karte: 0 2px 6px rgba(15, 23, 42, 0.04),
+                      0 18px 38px rgba(15, 23, 42, 0.07);
     --glanz-farbe: rgba(255, 255, 255, 0.55);
 
-    /* --- Schriften & Timing --- */
-    --schrift-text: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --schrift-text: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --schrift-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    --schnell: 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    --sanft: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    --uebergang: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* --- Dunkel-Modus (Edles Tiefgraphit + Kobalt, bewusst ohne Lila-Klischees) --- */
+/* Automatischer Dunkelmodus (wird über data-thema="dunkel" aktiv) */
 [data-thema="dunkel"] {
-    --hintergrund: #0d0f13;
-    --karte: #151921;
-    --karte-sekundaer: #1e232e;
-    --text: #f3f5f8;
-    --text-gedaempft: #a5aebf;
-    --text-leise: #798396;
+    --hintergrund: #0b1120;               /* Edles tiefes Nacht-Schiefer */
+    --text: #f1f5f9;
+    --text-hell: #94a3b8;
+    --primaer: #3b82f6;                   /* Klares Saphirblau mit hohem Kontrast */
+    --primaer-hover: #60a5fa;
+    --primaer-sanft: rgba(59, 130, 246, 0.15);
+    --erfolg: #10b981;
+    --erfolg-sanft: rgba(16, 185, 129, 0.15);
 
-    --akzent: #4c84ff;
-    --akzent-hover: #6c9bff;
-    --akzent-sanft: rgba(76, 132, 255, 0.16);
-    --erfolg: #1bc089;
-    --erfolg-sanft: rgba(27, 192, 137, 0.15);
+    --karte: #111827;
+    --nav-hintergrund: rgba(17, 24, 39, 0.86);
+    --rahmen: rgba(148, 163, 184, 0.16);
+    --rahmen-stark: rgba(148, 163, 184, 0.30);
+    --hover-flaeche: #1e293b;
 
-    --code-hintergrund: #0a0c10;
-    --code-kopf: #11151d;
+    /* Logo invertiert sich im Dunkelmodus sauber für beste Erkennbarkeit */
+    --logo-flaeche: #f1f5f9;
+    --logo-strich: #0f172a;
+    --logo-detail: #64748b;
+    --logo-punkt: #2563eb;
 
-    --logo-flaeche: #f3f5f8;
-    --logo-strich: #111317;
-    --logo-detail: #647084;
-    --logo-punkt: #1652f0;
-
-    --rahmen: rgba(243, 245, 248, 0.10);
-    --rahmen-stark: rgba(243, 245, 248, 0.20);
-    --schatten-karte: 0 6px 16px rgba(0, 0, 0, 0.45),
-                      0 30px 70px rgba(0, 0, 0, 0.58);
-    --schatten-leise: 0 2px 8px rgba(0, 0, 0, 0.35);
+    --schatten-nav: 0 8px 28px rgba(0, 0, 0, 0.40);
+    --schatten-karte: 0 4px 14px rgba(0, 0, 0, 0.35),
+                      0 22px 48px rgba(0, 0, 0, 0.45);
     --glanz-farbe: rgba(255, 255, 255, 0.08);
 }
 
+/* Reiner CSS-Fallback für den Fall, dass JavaScript deaktiviert ist */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-thema="hell"]) {
+        --hintergrund: #0b1120;
+        --text: #f1f5f9;
+        --text-hell: #94a3b8;
+        --primaer: #3b82f6;
+        --primaer-hover: #60a5fa;
+        --karte: #111827;
+        --nav-hintergrund: rgba(17, 24, 39, 0.86);
+        --rahmen: rgba(148, 163, 184, 0.16);
+        --rahmen-stark: rgba(148, 163, 184, 0.30);
+        --hover-flaeche: #1e293b;
+        --logo-flaeche: #f1f5f9;
+        --logo-strich: #0f172a;
+    }
+}
+
 
 /* =============================================================================
-   2. GRUNDLAYOUT, HAPTIK-TEXTUR & LOGO
+   2. GRUNDREGELN, TYPOGRAFIE, TEXTUR & LOGO
    ============================================================================= */
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
 }
 
 body {
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
     font-family: var(--schrift-text);
     background-color: var(--hintergrund);
     color: var(--text);
-    line-height: 1.55;
+    line-height: 1.65;
+    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
-    transition: background-color var(--sanft), color var(--sanft);
+    transition: background-color 300ms ease, color 300ms ease;
 }
 
-/* Subtile haptische Oberflächentextur (verleiht der Seite edles Papier-/Metallgefühl) */
+/* Feine haptische Oberflächentextur (verhindert sterile Flächen) */
 .oberflaechen-textur {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 900;
-    opacity: 0.028;
+    opacity: 0.025;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -133,36 +144,50 @@ body {
 }
 
 :focus-visible {
-    outline: 2px solid var(--akzent);
+    outline: 2px solid var(--primaer);
     outline-offset: 3px;
 }
 
-/* --- Neues Jan-Logo (SVG-Signet) --- */
+section {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 5.5rem 2rem;
+}
+
+.abschnitt-tag {
+    display: block;
+    font-family: var(--schrift-code);
+    color: var(--primaer);
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.025em;
+    line-height: 1.16;
+}
+
+h2 {
+    font-size: clamp(2rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 2.4rem;
+}
+
+/* --- Neues Jan-Logo (SVG) --- */
 .logo-signet {
     display: block;
     flex-shrink: 0;
-    transition: transform var(--schnell);
+    transition: transform var(--uebergang);
 }
 
-.logo-flaeche {
-    fill: var(--logo-flaeche);
-    transition: fill var(--sanft);
-}
+.logo-flaeche { fill: var(--logo-flaeche); transition: fill 300ms ease; }
+.logo-strich  { stroke: var(--logo-strich); transition: stroke 300ms ease; }
+.logo-detail  { stroke: var(--logo-detail); }
+.logo-punkt   { fill: var(--logo-punkt); }
 
-.logo-strich {
-    stroke: var(--logo-strich);
-    transition: stroke var(--sanft);
-}
-
-.logo-detail {
-    stroke: var(--logo-detail);
-}
-
-.logo-punkt {
-    fill: var(--logo-punkt);
-}
-
-/* Feine Zeichen-Animation des großen "J"-Logos beim Laden */
 .logo-animiert {
     stroke-dasharray: 56;
     stroke-dashoffset: 56;
@@ -173,901 +198,930 @@ body {
     to { stroke-dashoffset: 0; }
 }
 
-.marke:hover .logo-signet,
-.identitaet:hover .logo-signet {
-    transform: translateY(-1px) scale(1.03);
+.logo:hover .logo-signet,
+.karte-marke:hover .logo-signet {
+    transform: translateY(-1px) scale(1.04);
 }
 
 
 /* =============================================================================
-   3. SCHMALE KOPFZEILE
+   3. SCHWEBENDE GLAS-NAVIGATION (PILL-NAV) & MOBILES MENÜ
    ============================================================================= */
-.kopfzeile {
+.nav-wrapper {
+    position: fixed;
+    top: 1.25rem;
+    left: 0;
     width: 100%;
-    padding: 18px 24px 8px;
-}
-
-.kopfzeile-innen {
-    max-width: 800px;
-    margin: 0 auto;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
+    padding: 0 1rem;
+    z-index: 1000;
+    pointer-events: none;
 }
 
-.marke {
+.haupt-nav {
+    background: var(--nav-hintergrund);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 0.55rem 0.9rem 0.55rem 0.7rem;
+    border-radius: 999px;
+    display: flex;
+    gap: 1.8rem;
+    align-items: center;
+    border: 1px solid var(--rahmen);
+    box-shadow: var(--schatten-nav);
+    pointer-events: auto;
+}
+
+.logo {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.55rem;
     text-decoration: none;
     color: var(--text);
 }
 
-.marke-text {
-    font-size: 1.22rem;
-    font-weight: 700;
-    letter-spacing: -0.04em;
+.logo-text {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
 }
 
-.marke-akzent {
-    color: var(--akzent);
+.logo-punkt-text {
+    color: var(--primaer);
 }
 
-.kopf-werkzeuge {
+.nav-links {
+    display: flex;
+    gap: 1.4rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-hell);
+    font-weight: 600;
+    font-size: 0.94rem;
+    transition: color var(--uebergang);
+}
+
+.nav-links a:hover,
+.nav-links a.aktiv {
+    color: var(--primaer);
+}
+
+.nav-aktionen {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 0.45rem;
 }
 
-.werkzeug-knopf {
+.nav-symbol-knopf {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--rahmen);
+    background-color: var(--hover-flaeche);
+    color: var(--text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    height: 36px;
-    padding: 0 11px;
-    border-radius: 9px;
-    border: 1px solid var(--rahmen-stark);
-    background-color: var(--karte);
-    color: var(--text);
-    font-family: var(--schrift-text);
     cursor: pointer;
-    box-shadow: var(--schatten-leise);
-    transition: background-color var(--schnell), transform var(--schnell);
+    transition: background-color var(--uebergang), transform var(--uebergang);
 }
 
-.werkzeug-knopf:hover {
-    background-color: var(--karte-sekundaer);
+.nav-symbol-knopf:hover {
+    background-color: var(--karte);
+    transform: translateY(-1px);
 }
 
-.symbol-knopf {
-    width: 36px;
-    padding: 0;
-}
-
-.kuerzel {
-    font-family: var(--schrift-code);
-    font-size: 0.7rem;
-    padding: 2px 5px;
-    border-radius: 5px;
-    background-color: var(--karte-sekundaer);
-    color: var(--text-gedaempft);
-}
-
+/* Mond im Hell-Modus, Sonne im Dunkel-Modus */
 .symbol-sonne { display: none; }
 [data-thema="dunkel"] .symbol-mond { display: none; }
 [data-thema="dunkel"] .symbol-sonne { display: block; }
 
+.mobil-nur {
+    display: none;
+}
+
+/* Mobiles Ausklapp-Menü unter der schwebenden Navigation */
+.mobil-menue {
+    margin-top: 0.6rem;
+    width: min(320px, 100%);
+    background: var(--nav-hintergrund);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--rahmen);
+    border-radius: 20px;
+    box-shadow: var(--schatten-nav);
+    padding: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    pointer-events: auto;
+}
+
+.mobil-link {
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.mobil-link:hover {
+    background-color: var(--hover-flaeche);
+}
+
 
 /* =============================================================================
-   4. HAUPTBÜHNE & INTERAKTIVE 3D-VISITENKARTE
+   4. HERO-BEREICH (TYPEWRITER LINKS + 3D-VISITENKARTE RECHTS)
    ============================================================================= */
-.buehne {
-    flex: 1;
-    width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 16px 24px 24px;
+.hero {
+    min-height: 92svh;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 16px;
+    align-items: center;
+    padding-top: 7.2rem;
+    padding-bottom: 4.5rem;
 }
 
-/* Umschalter Visitenkarte / JSON-Code */
-.ansicht-schalter {
-    display: inline-flex;
-    align-self: center;
-    padding: 4px;
-    border-radius: 11px;
-    background-color: var(--karte-sekundaer);
-    border: 1px solid var(--rahmen);
-}
-
-.ansicht-knopf {
-    border: none;
-    background: transparent;
-    color: var(--text-gedaempft);
-    font-family: var(--schrift-code);
-    font-size: 0.78rem;
-    font-weight: 500;
-    padding: 7px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color var(--schnell), color var(--schnell);
-}
-
-.ansicht-knopf.aktiv {
-    background-color: var(--karte);
-    color: var(--text);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-/* --- 3D-Flip-Mechanik (Grid-Overlay: Höhe passt sich immer automatisch an!) --- */
-.karten-perspektive {
-    perspective: 1400px;
+.hero-inhalt {
     width: 100%;
-}
-
-.karten-koerper {
     display: grid;
-    transform-style: preserve-3d;
-    transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-
-/* Zustand: Karte ist auf die Rückseite gewendet */
-.karten-koerper.gewendet {
-    transform: rotateY(180deg);
-}
-
-.karten-seite {
-    grid-area: 1 / 1;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    background-color: var(--karte);
-    border: 1px solid var(--rahmen-stark);
-    border-radius: 22px;
-    box-shadow: var(--schatten-karte);
-    overflow: hidden;
-    position: relative;
-}
-
-/* Feine haptische Lichtkante am oberen Rand der Karte */
-.karten-seite::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-    pointer-events: none;
-    z-index: 3;
-}
-
-/* Rückseite ist um 180 Grad gedreht */
-.karten-rueckseite {
-    transform: rotateY(180deg);
-    padding: 28px 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 18px;
-}
-
-/* Klicks nur auf der jeweils sichtbaren Seite zulassen */
-.karten-koerper:not(.gewendet) .karten-rueckseite { pointer-events: none; }
-.karten-koerper.gewendet .karten-vorderseite { pointer-events: none; }
-
-/* Dynamischer Lichtglanz, der der Maus folgt */
-.karten-lichtglanz {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    opacity: 0;
-    transition: opacity 260ms ease;
-    background: radial-gradient(
-        420px circle at var(--licht-x, 50%) var(--licht-y, 50%),
-        var(--glanz-farbe),
-        transparent 68%
-    );
-}
-
-.karten-perspektive:hover .karten-lichtglanz {
-    opacity: 1;
-}
-
-/* --- Vorderseite: Inhalt --- */
-.karten-inhalt {
-    position: relative;
-    z-index: 1;
-    padding: 34px;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.karten-kopf {
-    display: flex;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3.5rem;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
 }
 
-.identitaet {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+.hero h1 {
+    font-size: clamp(2.5rem, 4.3vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 0.85rem;
 }
 
-.karten-name {
-    font-size: clamp(1.85rem, 3.2vw, 2.3rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1.05;
+.akzent-text {
+    color: var(--primaer);
 }
 
-.karten-rolle {
-    font-size: 0.92rem;
-    color: var(--text-gedaempft);
-    margin-top: 4px;
-}
-
-.karten-status {
-    text-align: right;
-    font-family: var(--schrift-code);
-}
-
-.status-label {
-    display: block;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-leise);
-}
-
-.status-wert {
-    font-size: 0.82rem;
+.schreibmaschine-zeile {
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
     font-weight: 600;
-    color: var(--erfolg);
-}
-
-.karten-leitspruch {
-    font-size: clamp(1.08rem, 2vw, 1.24rem);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.48;
     color: var(--text);
-    max-width: 58ch;
+    min-height: 2.5rem;
+    margin-bottom: 1.2rem;
 }
 
-/* 4 kompakte Fokus-Chips + 1 klare Detailzeile */
-.fokus-bereich {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 16px;
-    border-radius: 14px;
-    background-color: var(--hintergrund);
-    border: 1px solid var(--rahmen);
+#schreibmaschine::after {
+    content: '|';
+    margin-left: 2px;
+    color: var(--primaer);
+    animation: blinken 1s step-end infinite;
 }
 
-.fokus-chips {
+@keyframes blinken {
+    50% { opacity: 0; }
+}
+
+.hero-beschreibung {
+    font-size: 1.1rem;
+    color: var(--text-hell);
+    margin-bottom: 2rem;
+    max-width: 48ch;
+}
+
+/* --- Buttons --- */
+.knopf-gruppe {
     display: flex;
+    gap: 0.9rem;
     flex-wrap: wrap;
-    gap: 7px;
-}
-
-.fokus-chip {
-    padding: 6px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--rahmen);
-    background-color: var(--karte);
-    color: var(--text-gedaempft);
-    font-family: var(--schrift-text);
-    font-size: 0.83rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all var(--schnell);
-}
-
-.fokus-chip:hover {
-    color: var(--text);
-    background-color: var(--karte-sekundaer);
-}
-
-.fokus-chip.aktiv {
-    background-color: var(--text);
-    color: var(--karte);
-    border-color: var(--text);
-}
-
-.fokus-kurzinfo {
-    font-size: 0.9rem;
-    color: var(--text-gedaempft);
-    min-height: 1.55em;
-}
-
-/* --- Aktions-Buttons --- */
-.karten-aktionen {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    padding-top: 4px;
 }
 
 .knopf {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 11px 18px;
-    border-radius: 10px;
+    gap: 0.55rem;
+    padding: 0.82rem 1.6rem;
+    border-radius: 12px;
     font-family: var(--schrift-text);
-    font-size: 0.9rem;
     font-weight: 600;
-    border: 1px solid transparent;
-    cursor: pointer;
+    font-size: 0.96rem;
     text-decoration: none;
-    transition: transform var(--schnell), background-color var(--schnell),
-                border-color var(--schnell), box-shadow var(--schnell);
-}
-
-.knopf:active {
-    transform: translateY(1px);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform var(--uebergang), background-color var(--uebergang),
+                color var(--uebergang), border-color var(--uebergang), box-shadow var(--uebergang);
 }
 
 .knopf-primaer {
-    background-color: var(--akzent);
+    background-color: var(--primaer);
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(22, 82, 240, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: var(--primaer);
 }
 
 .knopf-primaer:hover {
-    background-color: var(--akzent-hover);
-    transform: translateY(-1px);
+    background-color: var(--primaer-hover);
+    border-color: var(--primaer-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.24);
 }
 
-.knopf-sekundaer {
-    background-color: var(--hintergrund);
+.knopf-umriss {
+    background-color: transparent;
     color: var(--text);
     border-color: var(--rahmen-stark);
 }
 
-.knopf-sekundaer:hover {
-    background-color: var(--karte-sekundaer);
+.knopf-umriss:hover {
+    background-color: var(--text);
+    color: var(--karte);
+    border-color: var(--text);
+    transform: translateY(-2px);
 }
 
-.knopf-ghost {
-    background: transparent;
-    color: var(--text);
-    border-color: var(--rahmen-stark);
-    margin-left: auto;
-}
-
-.knopf-ghost:hover {
-    color: var(--text);
-    background-color: var(--hintergrund);
-}
-
-.knopf-klein {
-    padding: 7px 13px;
-    font-size: 0.82rem;
+.knopf-kompakt {
+    padding: 0.62rem 1.15rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .knopf-voll {
     width: 100%;
+    padding: 0.95rem 1.6rem;
+    font-size: 1.02rem;
 }
 
-.text-knopf {
-    background: none;
-    border: none;
-    color: var(--text-gedaempft);
-    font-family: var(--schrift-code);
-    font-size: 0.76rem;
-    cursor: pointer;
-    padding: 2px 4px;
+/* --- Interaktive 3D-Visitenkarte im Hero (rechts) --- */
+.visitenkarte-buehne {
+    perspective: 1200px;
 }
 
-.text-knopf:hover {
-    color: var(--akzent);
-}
-
-/* --- Code-Ansicht (JSON) auf der Vorderseite --- */
-.karten-code-ansicht {
-    background-color: var(--code-hintergrund);
-    color: var(--code-text);
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-}
-
-.code-kopf {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px 20px;
-    background-color: var(--code-kopf);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.code-datei {
-    font-family: var(--schrift-code);
-    font-size: 0.8rem;
-    color: #9ba5b8;
-}
-
-.code-kopieren {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--code-text);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-family: var(--schrift-code);
-    font-size: 0.73rem;
-    cursor: pointer;
-}
-
-.code-kopieren:hover {
-    background: rgba(255, 255, 255, 0.16);
-}
-
-.code-inhalt {
-    padding: 22px 24px;
-    font-family: var(--schrift-code);
-    font-size: 0.83rem;
-    line-height: 1.7;
-    overflow-x: auto;
-    flex: 1;
-}
-
-.tok-key { color: var(--code-schluessel); }
-.tok-str { color: var(--code-wert); }
-.tok-bool { color: #f6b365; }
-
-.code-fuss {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    font-family: var(--schrift-code);
-    font-size: 0.74rem;
-    color: var(--code-kommentar);
-}
-
-.code-fuss .text-knopf {
-    color: var(--code-schluessel);
-}
-
-/* --- Rückseite: Kontaktformular + Echter QR-Code --- */
-.rueckseite-kopf {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-}
-
-.rueckseite-kopf .knopf-ghost {
-    margin-left: 0;
-}
-
-.rueckseite-tag {
-    font-family: var(--schrift-code);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--akzent);
-}
-
-.rueckseite-titelgruppe h2 {
-    font-size: 1.45rem;
-    letter-spacing: -0.03em;
-    margin-top: 2px;
-}
-
-.rueckseite-raster {
+.visitenkarte-koerper {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
-    gap: 24px;
-    align-items: start;
+    transform-style: preserve-3d;
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
 }
 
-.kontakt-formular {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.visitenkarte-koerper.gewendet {
+    transform: rotateY(180deg);
 }
 
-.formular-doppel {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.kontakt-formular input,
-.kontakt-formular textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 9px;
-    border: 1px solid var(--rahmen-stark);
-    background-color: var(--hintergrund);
-    color: var(--text);
-    font-family: var(--schrift-text);
-    font-size: 0.88rem;
-}
-
-.kontakt-formular input:focus,
-.kontakt-formular textarea:focus {
-    outline: none;
-    border-color: var(--akzent);
+.karte-seite {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
     background-color: var(--karte);
-}
-
-.kontakt-formular textarea {
-    resize: none;
-}
-
-.formular-meldung {
-    padding: 9px 11px;
-    border-radius: 8px;
-    font-size: 0.8rem;
-    line-height: 1.45;
-}
-
-.formular-meldung.erfolg { background-color: var(--erfolg-sanft); color: var(--erfolg); }
-.formular-meldung.fehler { background-color: rgba(198, 40, 40, 0.11); color: var(--fehler); }
-.formular-meldung.hinweis { background-color: var(--akzent-sanft); color: var(--akzent); }
-
-/* QR-Code Spalte rechts auf der Rückseite */
-.qr-spalte {
+    border: 1px solid var(--rahmen);
+    border-radius: 24px;
+    padding: 1.85rem;
+    box-shadow: var(--schatten-karte);
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.karte-hinten {
+    transform: rotateY(180deg);
+}
+
+.visitenkarte-koerper:not(.gewendet) .karte-hinten { pointer-events: none; }
+.visitenkarte-koerper.gewendet .karte-vorn { pointer-events: none; }
+
+/* Dynamischer Lichtreflex auf der Visitenkarte */
+.karte-glanz {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 260ms ease;
+    background: radial-gradient(
+        340px circle at var(--glanz-x, 50%) var(--glanz-y, 50%),
+        var(--glanz-farbe),
+        transparent 68%
+    );
+}
+
+.visitenkarte-buehne:hover .karte-glanz {
+    opacity: 1;
+}
+
+.karte-kopf,
+.karte-hinten-kopf {
+    display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 16px;
+    justify-content: space-between;
+    gap: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.karte-marke {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.karte-marke strong {
+    display: block;
+    font-size: 1.35rem;
+    line-height: 1.1;
+}
+
+.karte-marke span {
+    font-size: 0.85rem;
+    color: var(--text-hell);
+}
+
+.karte-kennung {
+    font-family: var(--schrift-code);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-hell);
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    background-color: var(--hover-flaeche);
+    border: 1px solid var(--rahmen);
+}
+
+.karte-werte {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    position: relative;
+    z-index: 1;
+}
+
+.karte-wert {
+    padding: 0.85rem 0.9rem;
     border-radius: 14px;
     background-color: var(--hintergrund);
     border: 1px solid var(--rahmen);
 }
 
-.qr-box {
-    background-color: #ffffff;
-    padding: 8px;
-    border-radius: 10px;
-    border: 1px solid rgba(17, 19, 23, 0.1);
-    line-height: 0;
-}
-
-.qr-hinweis {
+.karte-wert strong {
+    display: block;
     font-family: var(--schrift-code);
-    font-size: 0.72rem;
-    color: var(--text-leise);
-}
-
-.profil-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    width: 100%;
-    padding-top: 8px;
-    border-top: 1px solid var(--rahmen);
-}
-
-.profil-links a {
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--text-gedaempft);
-    text-decoration: none;
-    padding: 4px 8px;
-    border-radius: 6px;
-    transition: background-color var(--schnell), color var(--schnell);
-}
-
-.profil-links a:hover {
-    background-color: var(--karte-sekundaer);
+    font-size: 0.95rem;
     color: var(--text);
 }
 
-
-/* =============================================================================
-   5. KOMPAKTE ZUSATZ-LEISTE & FUSSZEILE
-   ============================================================================= */
-.zusatz-leiste {
-    display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 0.95fr);
-    gap: 14px;
+.karte-wert span {
+    font-size: 0.74rem;
+    color: var(--text-hell);
 }
 
-.zusatz-box {
-    background-color: var(--karte);
-    border: 1px solid var(--rahmen);
-    border-radius: 16px;
-    padding: 15px 17px;
-    box-shadow: var(--schatten-leise);
+.karte-fuss {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.zusatz-label {
-    font-family: var(--schrift-code);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-leise);
-}
-
-.referenz-reihe {
-    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.65rem;
     flex-wrap: wrap;
-    gap: 6px;
+    position: relative;
+    z-index: 1;
 }
 
-.referenz-knopf {
+.karte-aktion {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--rahmen);
+    gap: 0.45rem;
+    padding: 0.58rem 0.95rem;
+    border-radius: 10px;
+    border: 1px solid var(--rahmen-stark);
     background-color: var(--hintergrund);
     color: var(--text);
     font-family: var(--schrift-text);
-    font-size: 0.8rem;
-    font-weight: 500;
-    white-space: nowrap;
+    font-size: 0.84rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: background-color var(--schnell), transform var(--schnell);
+    transition: background-color var(--uebergang), transform var(--uebergang);
 }
 
-.referenz-knopf:hover {
-    background-color: var(--karte-sekundaer);
+.karte-aktion:hover {
+    background-color: var(--hover-flaeche);
     transform: translateY(-1px);
 }
 
-.referenz-knopf .pfeil {
-    font-family: var(--schrift-code);
-    color: var(--akzent);
-    font-size: 0.78rem;
+.karte-aktion-primaer {
+    background-color: var(--primaer-sanft);
+    color: var(--primaer);
+    border-color: transparent;
 }
 
-.telemetrie-reihe {
+.karte-aktion-primaer:hover {
+    background-color: var(--primaer);
+    color: #ffffff;
+}
+
+/* Rückseite der 3D-Karte: QR-Code + Kurzinfo */
+.karte-hinten-inhalt {
     display: flex;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.telemetrie-punkt strong {
-    display: block;
-    font-family: var(--schrift-code);
-    font-size: 0.9rem;
-    font-weight: 600;
-}
-
-.telemetrie-punkt span {
-    font-size: 0.72rem;
-    color: var(--text-leise);
-}
-
-.fusszeile {
-    max-width: 800px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 6px 24px 20px;
-    display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    font-size: 0.78rem;
-    color: var(--text-leise);
+    gap: 1.35rem;
+}
+
+.qr-rahmen {
+    background-color: #ffffff;
+    padding: 8px;
+    border-radius: 14px;
+    border: 1px solid var(--rahmen);
+    flex-shrink: 0;
+    line-height: 0;
+}
+
+.karte-hinten-text strong {
+    display: block;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+}
+
+.karte-hinten-text p {
+    font-size: 0.88rem;
+    color: var(--text-hell);
+    margin-bottom: 0.75rem;
+}
+
+.karte-link {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--primaer);
+    text-decoration: none;
+}
+
+.karte-link:hover {
+    text-decoration: underline;
 }
 
 
 /* =============================================================================
-   6. MODALS (REFERENZ-VORSCHAU & ENTWICKLER-KONSOLE)
+   5. FOKUS-BEREICH (KOMPAKTE 2-SPALTEN-ANSICHT MIT BILDWECHSEL)
    ============================================================================= */
+.fokus-raster {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+}
+
+.fokus-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.fokus-karte {
+    padding: 1.75rem;
+    background-color: var(--karte);
+    border: 1px solid var(--rahmen);
+    border-radius: 20px;
+    cursor: pointer;
+    opacity: 0.62;
+    transition: opacity var(--uebergang), transform var(--uebergang),
+                box-shadow var(--uebergang), border-color var(--uebergang);
+}
+
+.fokus-karte:hover {
+    opacity: 0.92;
+}
+
+.fokus-karte.aktiv {
+    opacity: 1;
+    border-color: var(--rahmen-stark);
+    box-shadow: var(--schatten-karte);
+    transform: translateX(4px);
+}
+
+.fokus-karte h3 {
+    font-size: 1.35rem;
+    margin-bottom: 0.55rem;
+}
+
+.fokus-karte p {
+    color: var(--text-hell);
+    font-size: 0.97rem;
+}
+
+.stichworte {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.1rem;
+}
+
+.stichworte span {
+    background-color: var(--hover-flaeche);
+    color: var(--primaer);
+    border: 1px solid var(--rahmen);
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.fokus-vorschau {
+    position: sticky;
+    top: 6.5rem;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 1px solid var(--rahmen);
+    background-color: var(--karte);
+    box-shadow: var(--schatten-karte);
+    aspect-ratio: 16 / 10;
+}
+
+.fokus-vorschau img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 260ms ease;
+}
+
+
+/* =============================================================================
+   6. PORTFOLIO (AUSGEWÄHLTE ARBEITEN) & VORSCHAU-MODAL
+   ============================================================================= */
+.projekte-raster {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.projekt-karte {
+    background-color: var(--karte);
+    border: 1px solid var(--rahmen);
+    border-radius: 22px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    transition: transform var(--uebergang), box-shadow var(--uebergang), border-color var(--uebergang);
+}
+
+.projekt-karte:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--schatten-karte);
+    border-color: var(--rahmen-stark);
+}
+
+.projekt-bild-box {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rahmen);
+    background-color: var(--hover-flaeche);
+}
+
+.projekt-bild-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projekt-karte:hover .projekt-bild-box img {
+    transform: scale(1.03);
+}
+
+.projekt-info {
+    padding: 1.4rem;
+}
+
+.projekt-info h3 {
+    font-size: 1.18rem;
+    margin-bottom: 0.45rem;
+}
+
+.projekt-info p {
+    font-size: 0.94rem;
+    color: var(--text-hell);
+}
+
+/* Modal für Projekt-Großansicht */
 .modal-hintergrund {
     position: fixed;
     inset: 0;
     z-index: 1200;
-    background-color: rgba(10, 12, 16, 0.62);
+    background-color: rgba(11, 17, 32, 0.68);
     backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-}
-
-.modal-hintergrund[hidden] {
-    display: none;
+    padding: 1.25rem;
 }
 
 .modal-fenster {
     width: 100%;
+    max-width: 720px;
     background-color: var(--karte);
     border: 1px solid var(--rahmen-stark);
-    border-radius: 18px;
+    border-radius: 22px;
+    padding: 1.4rem;
     box-shadow: var(--schatten-karte);
-    overflow: hidden;
-}
-
-.modal-referenz {
-    max-width: 680px;
-    padding: 20px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 1rem;
 }
 
 .modal-kopf {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
+    gap: 1rem;
 }
 
 .modal-tag {
-    font-family: var(--schrift-code);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    color: var(--akzent);
+    margin-bottom: 0.2rem;
 }
 
-.modal-kopf h3 {
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
-}
-
-.ref-bild-rahmen {
-    border-radius: 12px;
+.modal-bild-rahmen {
+    border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--rahmen);
-    background-color: var(--karte-sekundaer);
 }
 
-.ref-bild-rahmen img {
+.modal-bild-rahmen img {
     width: 100%;
     height: auto;
     display: block;
 }
 
-.ref-modal-fuss {
+.modal-fuss {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 1.2rem;
 }
 
-.ref-modal-fuss p {
-    font-size: 0.88rem;
-    color: var(--text-gedaempft);
+.modal-fuss p {
+    font-size: 0.94rem;
+    color: var(--text-hell);
 }
-
-.ref-modal-fuss .knopf {
-    flex-shrink: 0;
-    white-space: nowrap;
-}
-
-/* Entwickler-Konsole (Strg+K) */
-.modal-konsole {
-    max-width: 540px;
-    background-color: var(--code-hintergrund);
-    color: var(--code-text);
-    font-family: var(--schrift-code);
-}
-
-.konsole-kopf {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 11px 16px;
-    background-color: var(--code-kopf);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    font-size: 0.78rem;
-    color: #9ba5b8;
-}
-
-.konsole-zu {
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--code-text);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 5px;
-    padding: 2px 8px;
-    font-family: var(--schrift-code);
-    font-size: 0.7rem;
-    cursor: pointer;
-}
-
-.konsole-ausgabe {
-    height: 230px;
-    overflow-y: auto;
-    padding: 14px 16px;
-    font-size: 0.8rem;
-    line-height: 1.65;
-    white-space: pre-wrap;
-}
-
-.konsole-befehl { color: var(--code-schluessel); margin-top: 6px; }
-.konsole-ok { color: var(--code-wert); }
-
-.konsole-zeile {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 16px;
-    background-color: var(--code-kopf);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.konsole-prompt {
-    color: var(--code-wert);
-    font-size: 0.8rem;
-    white-space: nowrap;
-}
-
-.konsole-eingabe {
-    width: 100%;
-    background: transparent;
-    border: none;
-    color: #ffffff;
-    font-family: var(--schrift-code);
-    font-size: 0.82rem;
-}
-
-.konsole-eingabe:focus { outline: none; }
 
 
 /* =============================================================================
-   7. RESPONSIVE ANPASSUNGEN & BEWEGUNGSREDUKTION
+   7. LEISTUNGEN (4 KERNBEREICHE)
    ============================================================================= */
-@media (prefers-reduced-motion: reduce) {
-    .logo-animiert { animation: none; stroke-dashoffset: 0; }
-    * { transition-duration: 0.01ms !important; }
+.leistungen-raster {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.35rem;
 }
 
-@media (max-width: 720px) {
-    .buehne {
-        padding: 14px 16px 28px;
-    }
+.leistung-karte {
+    background-color: var(--karte);
+    padding: 2rem 1.6rem;
+    border-radius: 22px;
+    border: 1px solid var(--rahmen);
+    transition: transform var(--uebergang), box-shadow var(--uebergang), border-color var(--uebergang);
+}
 
-    .kopfzeile {
-        padding: 14px 16px 4px;
-    }
+.leistung-karte:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--schatten-karte);
+    border-color: var(--rahmen-stark);
+}
 
-    .karten-inhalt,
-    .karten-rueckseite {
-        padding: 22px;
-    }
+.leistung-symbol {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background-color: var(--primaer-sanft);
+    color: var(--primaer);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
 
-    .karten-kopf {
-        flex-direction: column;
-        align-items: flex-start;
-    }
+.leistung-karte h3 {
+    font-size: 1.18rem;
+    margin-bottom: 0.6rem;
+}
 
-    .karten-status {
-        text-align: left;
-    }
+.leistung-karte p {
+    font-size: 0.93rem;
+    color: var(--text-hell);
+}
 
-    .knopf-ghost {
-        margin-left: 0;
-    }
 
-    .rueckseite-raster,
-    .formular-doppel,
-    .zusatz-leiste {
+/* =============================================================================
+   8. KONTAKTFORMULAR, SOCIAL-LINKS & FUSSZEILE
+   ============================================================================= */
+.kontakt-karte {
+    background-color: var(--karte);
+    border-radius: 28px;
+    padding: 3.8rem 2.5rem;
+    border: 1px solid var(--rahmen);
+    box-shadow: var(--schatten-karte);
+}
+
+.kontakt-kopf {
+    text-align: center;
+    max-width: 560px;
+    margin: 0 auto 2.2rem;
+}
+
+.kontakt-kopf h2 {
+    margin-bottom: 0.7rem;
+}
+
+.kontakt-kopf p {
+    color: var(--text-hell);
+}
+
+.kontakt-formular {
+    max-width: 580px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+}
+
+.formular-reihe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.95rem;
+}
+
+.kontakt-formular input,
+.kontakt-formular textarea {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--rahmen);
+    border-radius: 12px;
+    font-family: var(--schrift-text);
+    font-size: 0.98rem;
+    background-color: var(--hintergrund);
+    color: var(--text);
+    transition: border-color var(--uebergang), background-color var(--uebergang);
+}
+
+.kontakt-formular input:focus,
+.kontakt-formular textarea:focus {
+    outline: none;
+    border-color: var(--primaer);
+    background-color: var(--karte);
+}
+
+.kontakt-formular textarea {
+    resize: vertical;
+    min-height: 115px;
+}
+
+.formular-meldung {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+.formular-meldung.erfolg  { background-color: var(--erfolg-sanft); color: var(--erfolg); }
+.formular-meldung.hinweis { background-color: var(--primaer-sanft); color: var(--primaer); }
+.formular-meldung.fehler  { background-color: rgba(220, 38, 38, 0.11); color: var(--fehler); }
+
+.social-links {
+    margin-top: 2.6rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.social-links a {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: var(--hover-flaeche);
+    border: 1px solid var(--rahmen);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all var(--uebergang);
+}
+
+.social-links a:hover {
+    background-color: var(--primaer);
+    color: #ffffff;
+    border-color: var(--primaer);
+    transform: translateY(-3px);
+}
+
+.fusszeile {
+    text-align: center;
+    padding: 1.5rem 2rem 3rem;
+    font-size: 0.86rem;
+    color: var(--text-hell);
+}
+
+
+/* =============================================================================
+   9. EINBLEND-ANIMATIONEN & RESPONSIVE-REGELN
+   ============================================================================= */
+.einblenden {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 550ms ease, transform 550ms ease;
+}
+
+.einblenden.sichtbar {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .einblenden { opacity: 1; transform: none; transition: none; }
+    .logo-animiert { animation: none; stroke-dashoffset: 0; }
+}
+
+/* Tablet */
+@media (max-width: 960px) {
+    .hero-inhalt,
+    .fokus-raster {
         grid-template-columns: 1fr;
     }
 
-    .ref-modal-fuss,
-    .fusszeile {
+    .hero-text {
+        text-align: center;
+    }
+
+    .hero-beschreibung {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .knopf-gruppe {
+        justify-content: center;
+    }
+
+    .fokus-vorschau {
+        display: none;
+    }
+
+    .fokus-karte {
+        opacity: 1;
+        transform: none !important;
+    }
+
+    .projekte-raster {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .leistungen-raster {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Smartphone */
+@media (max-width: 680px) {
+    section {
+        padding: 4.5rem 1.25rem;
+    }
+
+    .hero {
+        min-height: auto;
+        padding-top: 6.4rem;
+    }
+
+    .haupt-nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.8rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .mobil-nur {
+        display: inline-flex;
+    }
+
+    .projekte-raster,
+    .leistungen-raster,
+    .formular-reihe {
+        grid-template-columns: 1fr;
+    }
+
+    .karte-werte {
+        grid-template-columns: 1fr;
+    }
+
+    .karte-hinten-inhalt,
+    .modal-fuss {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .kuerzel {
-        display: none;
+    .kontakt-karte {
+        padding: 2.4rem 1.4rem;
     }
 }
