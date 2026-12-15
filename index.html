@@ -33,8 +33,8 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
 
-    <!-- Neues geometrisches Jan-Logo als Browser-Tab-Favicon -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect width='48' height='48' rx='12' fill='%230f172a'/%3E%3Cpath d='M13 18L17.5 13.5' stroke='%2364748b' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M23.5 14H29V27.5C29 31.64 25.64 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9' stroke='%23ffffff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='34.5' cy='33.5' r='3.5' fill='%232563eb'/%3E%3C/svg%3E">
+    <!-- Neues Code-J-Logo als Browser-Tab-Favicon -->
+    <link rel="icon" type="image/png" href="bilder/favicon.png">
 
     <!--
         SOFORTIGE AUTOMATISCHE DUNKELMODUS-ERKENNUNG (vor dem ersten Zeichnen!)
@@ -71,19 +71,13 @@
     <div class="oberflaechen-textur" aria-hidden="true"></div>
 
     <!-- =======================================================================
-         SCHWEBENDE GLAS-NAVIGATION (mit neuem Logo & automatischem Theme-Toggle)
+         SCHWEBENDE GLAS-NAVIGATION (mit neuem Code-J-Logo & automatischem Theme-Toggle)
          ======================================================================= -->
     <header class="nav-wrapper">
         <nav class="haupt-nav" aria-label="Hauptnavigation">
-            <!-- Neues geometrisches Jan-Logo + Markenname -->
+            <!-- Neues Tech-Logo (<J>) + Markenname -->
             <a href="#start" class="logo" aria-label="Jan — Zurück nach oben">
-                <svg class="logo-signet" viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true">
-                    <rect x="1.5" y="1.5" width="45" height="45" rx="12" class="logo-flaeche"/>
-                    <path d="M13 18L17.5 13.5" class="logo-detail" stroke-width="2.3" stroke-linecap="round"/>
-                    <path d="M23.5 14H29V27.5C29 31.6421 25.6421 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9"
-                          class="logo-strich" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="34.5" cy="33.5" r="3.4" class="logo-punkt"/>
-                </svg>
+                <img src="bilder/logo.png" alt="Jan Logo" class="logo-bild logo-bild-nav" width="34" height="34">
                 <span class="logo-text">Jan<span class="logo-punkt-text">.</span></span>
             </a>
 
@@ -195,19 +189,33 @@
 
                             <div class="karte-kopf">
                                 <div class="karte-marke">
-                                    <svg class="logo-signet" viewBox="0 0 48 48" width="46" height="46" fill="none" aria-label="Jan Logo">
-                                        <rect x="1.5" y="1.5" width="45" height="45" rx="12" class="logo-flaeche"/>
-                                        <path d="M13 18L17.5 13.5" class="logo-detail" stroke-width="2.2" stroke-linecap="round"/>
-                                        <path d="M23.5 14H29V27.5C29 31.6421 25.6421 35 21.5 35C18.6 35 16.08 33.35 14.85 30.9"
-                                              class="logo-strich logo-animiert" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <circle cx="34.5" cy="33.5" r="3.4" class="logo-punkt"/>
-                                    </svg>
+                                    <!--
+                                        PROFILBILD VON JAN:
+                                        Sobald dein Foto hochgeladen ist, wird hier automatisch bilder/profil.jpg angezeigt.
+                                    -->
+                                    <div class="profil-rahmen profil-rahmen-karte">
+                                        <img
+                                            src="bilder/profil-platzhalter.svg"
+                                            alt="Profilbild von Jan"
+                                            class="profil-foto"
+                                            id="profil-bild-karte"
+                                            width="64"
+                                            height="64"
+                                        >
+                                        <span class="profil-statuspunkt" title="Verfügbar für neue Projekte" aria-label="Verfügbar"></span>
+                                    </div>
                                     <div>
                                         <strong>Jan<span class="logo-punkt-text">.</span></strong>
                                         <span>Web · Apps · IT-Support</span>
                                     </div>
                                 </div>
-                                <span class="karte-kennung">DIGITALE KARTE</span>
+                                <img
+                                    src="bilder/logo.png"
+                                    alt="Jan Code-Logo"
+                                    class="logo-bild logo-bild-karte"
+                                    width="42"
+                                    height="42"
+                                >
                             </div>
 
                             <!-- Echte Live-Kennzahlen dieser Website (beweisen technischen Anspruch) -->
@@ -422,6 +430,17 @@
         <section id="kontakt" class="abschnitt einblenden">
             <div class="kontakt-karte">
                 <div class="kontakt-kopf">
+                    <!-- Persönliches Portrait im Kontaktbereich (wird ebenfalls auf bilder/profil.jpg umgestellt) -->
+                    <div class="profil-rahmen profil-rahmen-kontakt">
+                        <img
+                            src="bilder/profil-platzhalter.svg"
+                            alt="Jan — Direkter Ansprechpartner"
+                            class="profil-foto"
+                            id="profil-bild-kontakt"
+                            width="60"
+                            height="60"
+                        >
+                    </div>
                     <span class="abschnitt-tag">Kontakt</span>
                     <h2>Projekt im Kopf?</h2>
                     <p>Schreib mir einfach, was du vorhast — egal ob Firmenwebsite, privater Blog, neue App oder IT-Frage.</p>
