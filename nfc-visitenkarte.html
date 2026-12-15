@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  JAN — NFC-VISITENKARTE (3D-VORSCHAU, 300-DPI-DRUCK & NFC-CHIP-SETUP)
+  =============================================================================
+  Diese Seite gehört direkt zu deiner Hauptseite (index.html) und bietet dir:
+  1. Interaktive 3D-Vorschau deiner physischen NFC-Visitenkarte (Vorder-/Rückseite,
+     wahlweise Schiefer-Dunkel oder Porzellan-Hell, im Standardformat 85 × 55 mm).
+  2. Direkter Download der druckfertigen 300-DPI-PNGs (bilder/nfc-karte-vorn.png
+     & bilder/nfc-karte-hinten.png) sowie 1:1-PDF-Druckansicht.
+  3. Direktes Beschreiben eines NFC-Chips (NTAG213 / NTAG215 / NTAG216):
+     - Per Web NFC API direkt vom Android-Smartphone (Chrome), ODER
+     - Per 1-Klick-Kopieren für die kostenlose App "NFC Tools" (iOS & Android).
+  4. Automatische Byte-Prüfung, damit du sofort siehst, welcher NFC-Chip passt.
+  =============================================================================
+-->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jan | NFC-Visitenkarte &amp; Chip-Setup</title>
+    <meta name="description" content="Physische NFC-Visitenkarte von Jan — 3D-Vorschau, druckfertige 85×55 mm Vorlagen und NFC-Chip-Konfiguration (NTAG215/216).">
+    <meta name="theme-color" content="#f8fafc" id="meta-thema-farbe">
+    <link rel="icon" type="image/png" href="bilder/favicon.png">
+
+    <!-- Flackerfreie automatische Dunkelmodus-Erkennung (wie auf index.html) -->
+    <script>
+        (function () {
+            try {
+                var gespeichert = localStorage.getItem('jan_thema_wahl');
+                var systemDunkel = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var startThema = (gespeichert === 'dunkel' || gespeichert === 'hell')
+                    ? gespeichert
+                    : (systemDunkel ? 'dunkel' : 'hell');
+                document.documentElement.setAttribute('data-thema', startThema);
+            } catch (e) {
+                document.documentElement.setAttribute('data-thema', 'hell');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stil.css">
+
+    <style>
+        /* =====================================================================
+           SEITENSPEZIFISCHE STILE FÜR DIE NFC-VISITENKARTE (85 × 55 mm)
+           ===================================================================== */
+        .nfc-haupt {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 7rem 2rem 4rem;
+        }
+
+        .nfc-kopf {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+        }
+
+        .nfc-kopf h1 {
+            font-size: clamp(2rem, 3.6vw, 2.9rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .nfc-kopf p {
+            color: var(--text-hell);
+            max-width: 56ch;
+        }
+
+        /* --- Bereich 1: Interaktive 3D-Vorschau der physischen 85×55 mm NFC-Karte --- */
+        .nfc-buehne-raster {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 2.2rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .nfc-perspektive {
+            perspective: 1400px;
+        }
+
+        /* Exaktes Seitenverhältnis einer echten NFC-Karte: 85 / 55 (ISO/IEC 7810 ID-1) */
+        .nfc-karte-3d {
+            display: grid;
+            width: 100%;
+            aspect-ratio: 85 / 55;
+            transform-style: preserve-3d;
+            transition: transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .nfc-karte-3d.gewendet {
+            transform: rotateY(180deg);
+        }
+
+        .nfc-flaeche {
+            grid-area: 1 / 1;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 20px;
+            padding: 7% 7.5%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 46px rgba(15, 23, 42, 0.22);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+
+        /* Schiefer-Matt Edition (Standard) */
+        .nfc-flaeche.edition-dunkel {
+            background: linear-gradient(160deg, #0f172a 0%, #0b1120 100%);
+            color: #f8fafc;
+        }
+
+        /* Porzellan-Weiß Edition (Optional umschaltbar) */
+        .nfc-flaeche.edition-hell {
+            background: linear-gradient(160deg, #ffffff 0%, #f1f5f9 100%);
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        .nfc-flaeche-hinten {
+            transform: rotateY(180deg);
+        }
+
+        .nfc-akzent-balken {
+            width: 48px;
+            height: 4px;
+            border-radius: 99px;
+            background-color: #2563eb;
+        }
+
+        .nfc-oberzeile {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .nfc-wellen-box {
+            text-align: right;
+            font-family: var(--schrift-code);
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        .nfc-mitte {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .nfc-karte-logo {
+            width: clamp(56px, 9vw, 82px);
+            height: clamp(56px, 9vw, 82px);
+            border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .nfc-mitte h2 {
+            font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+            margin: 0 0 0.15rem;
+            line-height: 1.05;
+        }
+
+        .nfc-mitte p {
+            font-size: clamp(0.78rem, 1.3vw, 0.96rem);
+            opacity: 0.72;
+        }
+
+        .nfc-unterzeile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.22);
+            font-size: clamp(0.72rem, 1.15vw, 0.86rem);
+        }
+
+        .nfc-url {
+            font-family: var(--schrift-code);
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        /* Rückseite der 3D-NFC-Karte */
+        .nfc-rueck-raster {
+            display: flex;
+            align-items: center;
+            gap: 1.35rem;
+            height: 100%;
+        }
+
+        .nfc-qr-kasten {
+            background-color: #ffffff;
+            padding: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(15, 23, 42, 0.12);
+            flex-shrink: 0;
+            width: 38%;
+            max-width: 170px;
+            line-height: 0;
+        }
+
+        .nfc-qr-kasten svg {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .nfc-rueck-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            min-width: 0;
+        }
+
+        .nfc-rueck-tag {
+            font-family: var(--schrift-code);
+            font-size: 0.68rem;
+            letter-spacing: 0.08em;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+
+        .nfc-rueck-info strong {
+            font-size: clamp(1rem, 1.8vw, 1.25rem);
+        }
+
+        .nfc-rueck-liste {
+            list-style: none;
+            font-size: clamp(0.72rem, 1.15vw, 0.84rem);
+            opacity: 0.82;
+            display: flex;
+            flex-direction: column;
+            gap: 0.18rem;
+        }
+
+        /* Steuerungs-Kachel neben der 3D-Karte */
+        .nfc-steuerung {
+            background-color: var(--karte);
+            border: 1px solid var(--rahmen);
+            border-radius: 22px;
+            padding: 1.65rem;
+            box-shadow: var(--schatten-karte);
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .nfc-steuerung h3 {
+            font-size: 1.2rem;
+        }
+
+        .nfc-schalter-reihe {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+        }
+
+        .nfc-chip-knopf {
+            padding: 0.52rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--rahmen-stark);
+            background-color: var(--hintergrund);
+            color: var(--text);
+            font-family: var(--schrift-text);
+            font-size: 0.86rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--uebergang);
+        }
+
+        .nfc-chip-knopf.aktiv {
+            background-color: var(--primaer);
+            color: #ffffff;
+            border-color: var(--primaer);
+        }
+
+        .nfc-trennlinie {
+            height: 1px;
+            background-color: var(--rahmen);
+        }
+
+        .nfc-download-gruppe {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        /* --- Bereich 2: NFC-Chip-Programmierung & Web NFC Writer --- */
+        .nfc-setup-raster {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.6rem;
+        }
+
+        .nfc-box {
+            background-color: var(--karte);
+            border: 1px solid var(--rahmen);
+            border-radius: 22px;
+            padding: 1.8rem;
+            box-shadow: var(--schatten-karte);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nfc-box h3 {
+            font-size: 1.25rem;
+        }
+
+        .nfc-box p {
+            font-size: 0.93rem;
+            color: var(--text-hell);
+        }
+
+        .nfc-code-feld {
+            background-color: var(--hintergrund);
+            border: 1px solid var(--rahmen);
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            font-family: var(--schrift-code);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: var(--text);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .nfc-eingaben {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+        }
+
+        .nfc-eingaben input {
+            width: 100%;
+            padding: 0.72rem 0.9rem;
+            border-radius: 10px;
+            border: 1px solid var(--rahmen);
+            background-color: var(--hintergrund);
+            color: var(--text);
+            font-family: var(--schrift-text);
+            font-size: 0.9rem;
+        }
+
+        .nfc-speicher-leiste {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-family: var(--schrift-code);
+            font-size: 0.74rem;
+        }
+
+        .speicher-badge {
+            padding: 0.3rem 0.65rem;
+            border-radius: 8px;
+            border: 1px solid var(--rahmen);
+            background-color: var(--hover-flaeche);
+            color: var(--text-hell);
+        }
+
+        .speicher-badge.passt {
+            background-color: var(--erfolg-sanft);
+            color: var(--erfolg);
+            border-color: transparent;
+            font-weight: 600;
+        }
+
+        .nfc-schritte {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            font-size: 0.9rem;
+            color: var(--text-hell);
+        }
+
+        .nfc-schritte li {
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .nfc-schritte li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primaer);
+            font-family: var(--schrift-code);
+        }
+
+        .nfc-status-box {
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            background-color: var(--primaer-sanft);
+            color: var(--primaer);
+        }
+
+        .nfc-status-box.erfolg {
+            background-color: var(--erfolg-sanft);
+            color: var(--erfolg);
+        }
+
+        /* Versteckter reiner Druck-Container (nur beim Ausdrucken / PDF-Export sichtbar) */
+        .druck-bogen {
+            display: none;
+        }
+
+        /* =====================================================================
+           EXAKTER 1:1-DRUCK-MODUS (85 mm × 55 mm — ISO/IEC 7810 ID-1)
+           ===================================================================== */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 18mm;
+            }
+
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+
+            .oberflaechen-textur,
+            .nav-wrapper,
+            .nfc-haupt,
+            .fusszeile {
+                display: none !important;
+            }
+
+            .druck-bogen {
+                display: flex !important;
+                flex-direction: column;
+                gap: 12mm;
+                align-items: flex-start;
+            }
+
+            .druck-hinweis {
+                font-family: var(--schrift-text);
+                font-size: 10pt;
+                color: #334155;
+            }
+
+            .druck-karte {
+                width: 85mm;
+                height: 55mm;
+                border-radius: 3.18mm; /* Standard-Radius einer NFC-Karte */
+                overflow: hidden;
+                border: 0.2mm solid #cbd5e1;
+                page-break-inside: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .druck-karte img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .nfc-buehne-raster,
+            .nfc-setup-raster,
+            .nfc-eingaben {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="oberflaechen-textur" aria-hidden="true"></div>
+
+    <!-- Schwebende Navigation mit Rückweg zur Hauptseite -->
+    <header class="nav-wrapper">
+        <nav class="haupt-nav" aria-label="NFC-Navigation">
+            <a href="index.html" class="logo" aria-label="Zurück zu Jans Hauptseite">
+                <img src="bilder/logo.png" alt="Jan Logo" class="logo-bild logo-bild-nav" width="34" height="34">
+                <span class="logo-text">Jan<span class="logo-punkt-text">.</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">← Hauptseite</a>
+                <a href="index.html?nfc=1">NFC-Ansicht testen</a>
+            </div>
+            <div class="nav-aktionen">
+                <button type="button" id="knopf-thema" class="nav-symbol-knopf" aria-label="Hell- oder Dunkelmodus wechseln">
+                    <svg class="symbol-mond" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="symbol-sonne" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="nfc-haupt">
+        <div class="nfc-kopf">
+            <div>
+                <span class="abschnitt-tag">NFC-Visitenkarte · ISO 85 × 55 mm</span>
+                <h1>Deine smarte <span class="akzent-text">NFC-Karte.</span></h1>
+                <p>
+                    Fertig gestaltet mit deinem neuen <code>&lt;J&gt;</code>-Logo, echtem QR-Backup und direkter
+                    NFC-Chip-Anbindung für iPhone &amp; Android. Klicke auf die Karte, um sie zu wenden.
+                </p>
+            </div>
+            <a href="index.html?nfc=1" class="knopf knopf-umriss knopf-kompakt">
+                NFC-Landing live testen →
+            </a>
+        </div>
+
+        <!-- ===================================================================
+             BEREICH 1: INTERAKTIVE 3D-NFC-KARTE & DRUCK-EXPORT
+             =================================================================== -->
+        <section class="nfc-buehne-raster" style="padding: 0; max-width: none;">
+            <!-- Linke Seite: Wendbare 3D-NFC-Visitenkarte (85 × 55 mm Seitenverhältnis) -->
+            <div class="nfc-perspektive">
+                <div class="nfc-karte-3d" id="nfc-karte-3d" role="button" tabindex="0" aria-label="NFC-Visitenkarte wenden">
+                    <!-- VORDERSEITE -->
+                    <div class="nfc-flaeche edition-dunkel" id="nfc-vorn">
+                        <div class="nfc-oberzeile">
+                            <span class="nfc-akzent-balken" aria-hidden="true"></span>
+                            <div class="nfc-wellen-box">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                                    <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"></path>
+                                    <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"></path>
+                                    <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"></path>
+                                    <path d="M16.37 2a20.16 20.16 0 0 1 0 20"></path>
+                                </svg>
+                                <div>NFC CHIP</div>
+                            </div>
+                        </div>
+
+                        <div class="nfc-mitte">
+                            <img src="bilder/logo.png" alt="Jan Logo" class="nfc-karte-logo">
+                            <div>
+                                <h2>Jan<span class="logo-punkt-text">.</span></h2>
+                                <p>Webdesign · Mobile Apps · IT-Support</p>
+                            </div>
+                        </div>
+
+                        <div class="nfc-unterzeile">
+                            <span>Smartphone kurz dranhalten</span>
+                            <span class="nfc-url">scr4ppi.github.io/Self</span>
+                        </div>
+                    </div>
+
+                    <!-- RÜCKSEITE (mit echtem QR-Code zu https://scr4ppi.github.io/Self/?nfc=1) -->
+                    <div class="nfc-flaeche nfc-flaeche-hinten edition-dunkel" id="nfc-hinten">
+                        <div class="nfc-rueck-raster">
+                            <div class="nfc-qr-kasten" title="QR-Code für https://scr4ppi.github.io/Self/?nfc=1">
+                                <!-- Verifizierter ISO/IEC 18004 QR-Code (Version 3-M) -->
+                                <svg viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="Scannbarer QR-Code zur NFC-Landingpage">
+                                    <rect width="33" height="33" fill="#ffffff"/>
+                                    <path fill="#0f172a" d="M2 2h7v1h-7zM11 2h1v1h-1zM13 2h2v1h-2zM17 2h6v1h-6zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM14 3h2v1h-2zM17 3h2v1h-2zM20 3h2v1h-2zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h2v1h-2zM14 5h2v1h-2zM18 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h7v1h-7zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM14 7h1v1h-1zM16 7h4v1h-4zM21 7h2v1h-2zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM14 9h1v1h-1zM19 9h4v1h-4zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM13 10h2v1h-2zM18 10h2v1h-2zM26 10h1v1h-1zM29 10h1v1h-1zM4 11h2v1h-2zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h3v1h-3zM18 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h1v1h-1zM8 12h3v1h-3zM13 12h2v1h-2zM16 12h1v1h-1zM18 12h2v1h-2zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM28 12h3v1h-3zM2 13h1v1h-1zM4 13h2v1h-2zM10 13h3v1h-3zM15 13h2v1h-2zM18 13h4v1h-4zM23 13h1v1h-1zM29 13h1v1h-1zM2 14h1v1h-1zM5 14h4v1h-4zM10 14h1v1h-1zM13 14h1v1h-1zM16 14h1v1h-1zM18 14h8v1h-8zM27 14h1v1h-1zM29 14h2v1h-2zM3 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM9 15h2v1h-2zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM24 15h2v1h-2zM27 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h1v1h-1zM10 16h2v1h-2zM14 16h2v1h-2zM18 16h2v1h-2zM22 16h1v1h-1zM24 16h1v1h-1zM27 16h1v1h-1zM29 16h2v1h-2zM2 17h3v1h-3zM9 17h2v1h-2zM14 17h1v1h-1zM18 17h6v1h-6zM25 17h1v1h-1zM27 17h1v1h-1zM29 17h1v1h-1zM2 18h1v1h-1zM4 18h1v1h-1zM7 18h2v1h-2zM10 18h1v1h-1zM12 18h2v1h-2zM17 18h2v1h-2zM23 18h3v1h-3zM27 18h1v1h-1zM29 18h2v1h-2zM5 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM15 19h1v1h-1zM18 19h3v1h-3zM22 19h3v1h-3zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h2v1h-2zM7 20h2v1h-2zM12 20h2v1h-2zM16 20h1v1h-1zM19 20h2v1h-2zM25 20h1v1h-1zM29 20h2v1h-2zM3 21h1v1h-1zM6 21h1v1h-1zM14 21h3v1h-3zM18 21h4v1h-4zM25 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM6 22h3v1h-3zM10 22h2v1h-2zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM21 22h6v1h-6zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM11 24h1v1h-1zM13 24h3v1h-3zM21 24h2v1h-2zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM13 25h1v1h-1zM18 25h3v1h-3zM22 25h1v1h-1zM26 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h2v1h-2zM17 26h3v1h-3zM22 26h5v1h-5zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM11 27h1v1h-1zM22 27h2v1h-2zM25 27h2v1h-2zM28 27h3v1h-3zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h5v1h-5zM18 28h1v1h-1zM21 28h2v1h-2zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM12 29h3v1h-3zM16 29h1v1h-1zM18 29h2v1h-2zM21 29h2v1h-2zM24 29h1v1h-1zM26 29h1v1h-1zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h2v1h-2zM14 30h1v1h-1zM16 30h1v1h-1zM18 30h2v1h-2zM21 30h2v1h-2zM26 30h2v1h-2zM29 30h2v1h-2z"/>
+                                </svg>
+                            </div>
+
+                            <div class="nfc-rueck-info">
+                                <span class="nfc-rueck-tag">TAP ODER SCAN</span>
+                                <strong>Digitale Visitenkarte</strong>
+                                <ul class="nfc-rueck-liste">
+                                    <li>• Websites (HTML, CSS &amp; JS)</li>
+                                    <li>• Mobile Apps (iOS &amp; Android)</li>
+                                    <li>• Redesign &amp; Speed-Tuning</li>
+                                    <li>• Hosting, Domain &amp; IT-Support</li>
+                                </ul>
+                                <span class="nfc-url" style="font-size:0.75rem;">scr4ppi.github.io/Self</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rechte Seite: Ansicht umschalten & Druckdateien herunterladen -->
+            <div class="nfc-steuerung">
+                <h3>Vorschau &amp; Druckdateien</h3>
+                <div class="nfc-schalter-reihe">
+                    <button type="button" class="nfc-chip-knopf aktiv" id="knopf-seite-vorn">Vorderseite</button>
+                    <button type="button" class="nfc-chip-knopf" id="knopf-seite-hinten">Rückseite (QR)</button>
+                </div>
+
+                <div class="nfc-schalter-reihe">
+                    <button type="button" class="nfc-chip-knopf aktiv" id="knopf-edition-dunkel">Schiefer-Dunkel</button>
+                    <button type="button" class="nfc-chip-knopf" id="knopf-edition-hell">Porzellan-Hell</button>
+                </div>
+
+                <div class="nfc-trennlinie"></div>
+
+                <div class="nfc-download-gruppe">
+                    <button type="button" class="knopf knopf-primaer knopf-voll" id="knopf-pdf-druck">
+                        Als 1:1 PDF drucken (85 × 55 mm)
+                    </button>
+                    <a href="bilder/nfc-karte-vorn.png" download="Jan-NFC-Visitenkarte-Vorderseite-300dpi.png" class="knopf knopf-umriss knopf-voll">
+                        Vorderseite herunterladen (300 DPI PNG)
+                    </a>
+                    <a href="bilder/nfc-karte-hinten.png" download="Jan-NFC-Visitenkarte-Rueckseite-300dpi.png" class="knopf knopf-umriss knopf-voll">
+                        Rückseite herunterladen (300 DPI PNG)
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             BEREICH 2: NFC-CHIP BESCHREIBEN (WEB NFC & NFC TOOLS ANLEITUNG)
+             =================================================================== -->
+        <section class="nfc-setup-raster" style="padding: 0; max-width: none;">
+            <!-- Linke Box: Empfohlener NDEF-URL-Datensatz (100% iPhone + Android) -->
+            <article class="nfc-box">
+                <span class="abschnitt-tag" style="margin-bottom:0;">Empfohlen für iPhone &amp; Android</span>
+                <h3>1. NFC-Link auf den Chip schreiben</h3>
+                <p>
+                    <strong>Wichtiger Praxis-Tipp:</strong> Schreibe am besten diesen <strong>URL-Datensatz</strong> auf
+                    deinen NFC-Chip (NTAG213 / 215 / 216). iPhones öffnen URLs automatisch beim Dranhalten —
+                    und deine Website begrüßt den Kunden dann direkt mit dem 1-Klick-Kontakt-Speichern!
+                </p>
+
+                <div class="nfc-code-feld" id="nfc-url-text">https://scr4ppi.github.io/Self/?nfc=1</div>
+
+                <div class="nfc-speicher-leiste" id="url-speicher-info">
+                    <span class="speicher-badge passt">41 Bytes NDEF</span>
+                    <span class="speicher-badge passt">NTAG213 ✓</span>
+                    <span class="speicher-badge passt">NTAG215 ✓</span>
+                    <span class="speicher-badge passt">NTAG216 ✓</span>
+                </div>
+
+                <div class="knopf-gruppe" style="margin-top:0.3rem;">
+                    <button type="button" class="knopf knopf-primaer knopf-kompakt" id="knopf-web-nfc">
+                        Direkt auf NFC-Chip schreiben
+                    </button>
+                    <button type="button" class="knopf knopf-umriss knopf-kompakt" id="knopf-url-kopieren">
+                        URL kopieren
+                    </button>
+                </div>
+
+                <div class="nfc-status-box" id="web-nfc-status" role="status" aria-live="polite">
+                    Prüfe NFC-Unterstützung dieses Geräts...
+                </div>
+
+                <ul class="nfc-schritte">
+                    <li><strong>Ohne Web-NFC (z. B. iPhone):</strong> Kostenlose App <em>NFC Tools</em> öffnen.</li>
+                    <li><strong>Schreiben → Datensatz hinzufügen → URL / URI</strong> wählen und die URL oben einfügen.</li>
+                    <li><strong>Auf „Schreiben“ tippen</strong> und deine NFC-Karte an die Oberseite deines Handys halten.</li>
+                </ul>
+            </article>
+
+            <!-- Rechte Box: Optionaler direkter vCard-Datensatz (für Offline-Austausch / Android) -->
+            <article class="nfc-box">
+                <span class="abschnitt-tag" style="margin-bottom:0;">Optional · Offline vCard (NTAG215/216)</span>
+                <h3>2. Direkte Kontakt-Daten (vCard)</h3>
+                <p>
+                    Falls du zusätzlich deine Telefonnummer oder E-Mail direkt im Chip speichern möchtest,
+                    trage sie hier kurz ein — der fertige vCard-Block und die genaue Chip-Größe werden live berechnet.
+                </p>
+
+                <div class="nfc-eingaben">
+                    <input type="email" id="nfc-email" placeholder="E-Mail (optional)">
+                    <input type="tel" id="nfc-telefon" placeholder="Telefon (optional)">
+                </div>
+
+                <pre class="nfc-code-feld" id="nfc-vcard-ausgabe"></pre>
+
+                <div class="nfc-speicher-leiste" id="vcard-speicher-info"></div>
+
+                <div class="knopf-gruppe" style="margin-top:0.3rem;">
+                    <button type="button" class="knopf knopf-umriss knopf-kompakt" id="knopf-vcard-kopieren">
+                        vCard-Text kopieren
+                    </button>
+                    <button type="button" class="knopf knopf-umriss knopf-kompakt" id="knopf-vcard-datei">
+                        Als .vcf laden
+                    </button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- Reiner 1:1-Druckbogen (nur beim Drucken / Als PDF speichern sichtbar) -->
+    <div class="druck-bogen" aria-hidden="true">
+        <p class="druck-hinweis">
+            Jan — NFC-Visitenkarte im Standardmaß 85 × 55 mm (ISO/IEC 7810 ID-1) · Skalierung beim Drucken auf 100 % belassen.
+        </p>
+        <div class="druck-karte">
+            <img src="bilder/nfc-karte-vorn.png" alt="Vorderseite 85 × 55 mm">
+        </div>
+        <div class="druck-karte">
+            <img src="bilder/nfc-karte-hinten.png" alt="Rückseite 85 × 55 mm">
+        </div>
+    </div>
+
+    <footer class="fusszeile">
+        <p>&copy; <span id="aktuelles-jahr">2026</span> Jan — <a href="index.html" class="fusszeile-link">Zurück zur Hauptseite</a></p>
+    </footer>
+
+    <!-- Kompakte, deutsch kommentierte Logik für 3D-Vorschau, Web NFC & Byte-Rechner -->
+    <script>
+        'use strict';
+
+        // --- Zentrale Ziel-Adresse für den NFC-Chip ---
+        const NFC_ZIEL_URL = 'https://scr4ppi.github.io/Self/?nfc=1';
+
+        // 1. Automatischer Dunkelmodus & manueller Umschalter (synchron mit index.html)
+        function initialisiereThema() {
+            const knopf = document.getElementById('knopf-thema');
+            const metaFarbe = document.getElementById('meta-thema-farbe');
+            const abfrage = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+            const anwenden = (thema) => {
+                document.documentElement.setAttribute('data-thema', thema);
+                if (metaFarbe) metaFarbe.setAttribute('content', thema === 'dunkel' ? '#0b1120' : '#f8fafc');
+            };
+
+            if (abfrage) {
+                const beiWechsel = (e) => {
+                    try {
+                        if (!localStorage.getItem('jan_thema_wahl')) anwenden(e.matches ? 'dunkel' : 'hell');
+                    } catch (_) {}
+                };
+                abfrage.addEventListener?.('change', beiWechsel);
+            }
+
+            knopf?.addEventListener('click', () => {
+                const aktuell = document.documentElement.getAttribute('data-thema') || 'hell';
+                const neu = aktuell === 'dunkel' ? 'hell' : 'dunkel';
+                const system = abfrage && abfrage.matches ? 'dunkel' : 'hell';
+                try {
+                    if (neu === system) localStorage.removeItem('jan_thema_wahl');
+                    else localStorage.setItem('jan_thema_wahl', neu);
+                } catch (_) {}
+                anwenden(neu);
+            });
+        }
+
+        // 2. 3D-Vorschau wenden, Edition wechseln & 1:1 PDF-Druck auslösen
+        function initialisiereKartenVorschau() {
+            const karte = document.getElementById('nfc-karte-3d');
+            const vorn = document.getElementById('nfc-vorn');
+            const hinten = document.getElementById('nfc-hinten');
+            const knopfVorn = document.getElementById('knopf-seite-vorn');
+            const knopfHinten = document.getElementById('knopf-seite-hinten');
+            const knopfDunkel = document.getElementById('knopf-edition-dunkel');
+            const knopfHell = document.getElementById('knopf-edition-hell');
+
+            const setzeSeite = (aufRueckseite) => {
+                karte.classList.toggle('gewendet', aufRueckseite);
+                knopfVorn.classList.toggle('aktiv', !aufRueckseite);
+                knopfHinten.classList.toggle('aktiv', aufRueckseite);
+            };
+
+            const setzeEdition = (hell) => {
+                [vorn, hinten].forEach((f) => {
+                    f.classList.toggle('edition-hell', hell);
+                    f.classList.toggle('edition-dunkel', !hell);
+                });
+                knopfDunkel.classList.toggle('aktiv', !hell);
+                knopfHell.classList.toggle('aktiv', hell);
+            };
+
+            karte.addEventListener('click', () => setzeSeite(!karte.classList.contains('gewendet')));
+            karte.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setzeSeite(!karte.classList.contains('gewendet'));
+                }
+            });
+
+            knopfVorn.addEventListener('click', () => setzeSeite(false));
+            knopfHinten.addEventListener('click', () => setzeSeite(true));
+            knopfDunkel.addEventListener('click', () => setzeEdition(false));
+            knopfHell.addEventListener('click', () => setzeEdition(true));
+
+            document.getElementById('knopf-pdf-druck')?.addEventListener('click', () => window.print());
+        }
+
+        // 3. Live Web NFC Writer (für Android Chrome) & URL-Kopieren
+        function initialisiereWebNfc() {
+            const schreibKnopf = document.getElementById('knopf-web-nfc');
+            const kopierKnopf = document.getElementById('knopf-url-kopieren');
+            const statusBox = document.getElementById('web-nfc-status');
+
+            const hatWebNfc = 'NDEFReader' in window;
+            if (hatWebNfc) {
+                statusBox.textContent = 'Web NFC verfügbar! Klicke auf „Direkt auf NFC-Chip schreiben“ und halte deine Karte ans Handy.';
+                statusBox.classList.add('erfolg');
+            } else {
+                statusBox.textContent = 'Direktes Browser-NFC läuft unter Android (Chrome). Auf iPhone & PC kopiere einfach die URL für die App „NFC Tools“.';
+                schreibKnopf.disabled = true;
+                schreibKnopf.style.opacity = '0.55';
+                schreibKnopf.style.cursor = 'not-allowed';
+            }
+
+            schreibKnopf?.addEventListener('click', async () => {
+                if (!hatWebNfc) return;
+                statusBox.classList.remove('erfolg');
+                statusBox.textContent = 'Bereit — halte jetzt deinen NFC-Chip / deine NFC-Karte an die Rückseite deines Smartphones...';
+                try {
+                    const ndef = new NDEFReader();
+                    await ndef.write({
+                        records: [{ recordType: 'url', data: NFC_ZIEL_URL }]
+                    });
+                    statusBox.classList.add('erfolg');
+                    statusBox.textContent = 'Erfolgreich beschrieben! Dein NFC-Chip öffnet jetzt automatisch deine Website mit Willkommens-Banner.';
+                } catch (fehler) {
+                    statusBox.textContent = `Schreiben abgebrochen oder fehlgeschlagen (${fehler.message || 'bitte NFC in den Einstellungen aktivieren'}).`;
+                }
+            });
+
+            kopierKnopf?.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(NFC_ZIEL_URL);
+                    kopierKnopf.textContent = 'Kopiert ✓';
+                    setTimeout(() => { kopierKnopf.textContent = 'URL kopieren'; }, 1600);
+                } catch (_) {
+                    kopierKnopf.textContent = 'Bitte manuell markieren';
+                }
+            });
+        }
+
+        // 4. Live-vCard-Generator mit genauer Byte-Berechnung für NTAG213 / 215 / 216
+        function initialisiereVCardRechner() {
+            const emailEingabe = document.getElementById('nfc-email');
+            const telEingabe = document.getElementById('nfc-telefon');
+            const ausgabe = document.getElementById('nfc-vcard-ausgabe');
+            const speicherLeiste = document.getElementById('vcard-speicher-info');
+            const kopieren = document.getElementById('knopf-vcard-kopieren');
+            const laden = document.getElementById('knopf-vcard-datei');
+
+            const baueVCard = () => {
+                const zeilen = [
+                    'BEGIN:VCARD',
+                    'VERSION:3.0',
+                    'FN:Jan — Webdesign & Entwicklung',
+                    'N:;Jan;;;',
+                    'TITLE:Webdesign, Mobile Apps & IT-Support',
+                    'URL:https://scr4ppi.github.io/Self/'
+                ];
+                const email = emailEingabe.value.trim();
+                const tel = telEingabe.value.trim();
+                if (email) zeilen.push(`EMAIL;TYPE=WORK:${email}`);
+                if (tel) zeilen.push(`TEL;TYPE=CELL:${tel}`);
+                zeilen.push('END:VCARD');
+                return zeilen.join('\n');
+            };
+
+            const aktualisiere = () => {
+                const text = baueVCard();
+                ausgabe.textContent = text;
+                // Grobe NDEF-MIME-Größe inkl. Header (~20 Bytes Overhead)
+                const bytes = new TextEncoder().encode(text).length + 20;
+
+                speicherLeiste.innerHTML = [
+                    `<span class="speicher-badge">${bytes} Bytes NDEF</span>`,
+                    `<span class="speicher-badge ${bytes <= 137 ? 'passt' : ''}">NTAG213 ${bytes <= 137 ? '✓' : 'zu klein'}</span>`,
+                    `<span class="speicher-badge ${bytes <= 492 ? 'passt' : ''}">NTAG215 ${bytes <= 492 ? '✓' : 'zu klein'}</span>`,
+                    `<span class="speicher-badge ${bytes <= 868 ? 'passt' : ''}">NTAG216 ${bytes <= 868 ? '✓' : 'zu klein'}</span>`
+                ].join('');
+            };
+
+            emailEingabe.addEventListener('input', aktualisiere);
+            telEingabe.addEventListener('input', aktualisiere);
+
+            kopieren.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(baueVCard());
+                    kopieren.textContent = 'Kopiert ✓';
+                    setTimeout(() => { kopieren.textContent = 'vCard-Text kopieren'; }, 1600);
+                } catch (_) {}
+            });
+
+            laden.addEventListener('click', () => {
+                const datei = new Blob([baueVCard().replace(/\n/g, '\r\n')], { type: 'text/vcard;charset=utf-8' });
+                const url = URL.createObjectURL(datei);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Jan-NFC-Kontakt.vcf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            });
+
+            aktualisiere();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const jahr = document.getElementById('aktuelles-jahr');
+            if (jahr) jahr.textContent = String(new Date().getFullYear());
+            initialisiereThema();
+            initialisiereKartenVorschau();
+            initialisiereWebNfc();
+            initialisiereVCardRechner();
+        });
+    </script>
+</body>
+</html>

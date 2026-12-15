@@ -1064,6 +1064,76 @@ h2 {
     color: var(--text-hell);
 }
 
+.fusszeile-trenner {
+    margin: 0 0.5rem;
+    opacity: 0.5;
+}
+
+.fusszeile-link {
+    color: var(--primaer);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.fusszeile-link:hover {
+    text-decoration: underline;
+}
+
+/* --- Automatisches NFC-Willkommens-Banner (sichtbar bei ?nfc=1) --- */
+.nfc-willkommen {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 6.4rem 2rem 0;
+}
+
+.nfc-willkommen-innen {
+    background-color: var(--karte);
+    border: 1px solid var(--rahmen-stark);
+    border-radius: 18px;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--schatten-karte);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nfc-willkommen-text {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.nfc-symbol {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background-color: var(--primaer-sanft);
+    color: var(--primaer);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.nfc-willkommen-text strong {
+    display: block;
+    font-size: 0.98rem;
+}
+
+.nfc-willkommen-text span {
+    font-size: 0.86rem;
+    color: var(--text-hell);
+}
+
+.nfc-willkommen-aktionen {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
 
 /* =============================================================================
    9. EINBLEND-ANIMATIONEN & RESPONSIVE-REGELN

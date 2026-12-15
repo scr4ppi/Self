@@ -541,11 +541,41 @@ function initialisiereEinblenden() {
     elemente.forEach((el) => beobachter.observe(el));
 }
 
+/* =============================================================================
+   9. NFC-WILLKOMMENSMODUS (?nfc=1)
+   Wenn ein Kunde deine physische NFC-Visitenkarte ans Smartphone hält,
+   öffnet der Chip die Adresse https://scr4ppi.github.io/Self/?nfc=1
+   und zeigt automatisch das 1-Klick-Kontakt-Banner an.
+   ============================================================================= */
+function initialisiereNfcWillkommen() {
+    const banner = document.getElementById('nfc-willkommen');
+    if (!banner) return;
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('nfc') === '1' || params.get('quelle') === 'nfc') {
+        banner.hidden = false;
+    }
+
+    document.getElementById('nfc-banner-vcard')?.addEventListener('click', () => {
+        ladeVCardHerunter();
+        const knopf = document.getElementById('nfc-banner-vcard');
+        if (knopf) {
+            knopf.textContent = 'Kontakt gespeichert ✓';
+            setTimeout(() => { knopf.textContent = 'Kontakt speichern (.vcf)'; }, 1800);
+        }
+    });
+
+    document.getElementById('nfc-banner-schliessen')?.addEventListener('click', () => {
+        banner.hidden = true;
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const jahr = document.getElementById('aktuelles-jahr');
     if (jahr) jahr.textContent = String(new Date().getFullYear());
 
     initialisiereAutomatischenDunkelmodus();
+    initialisiereNfcWillkommen();
     initialisiereSchreibmaschine();
     initialisiereVisitenkarte();
     initialisiereFokusBereich();

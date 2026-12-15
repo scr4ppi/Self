@@ -145,6 +145,40 @@
 
     <main>
         <!-- ===================================================================
+             NFC-WILLKOMMENS-BANNER (Erscheint automatisch bei Aufruf über NFC: ?nfc=1)
+             Wenn ein Kunde deine physische NFC-Visitenkarte ans Smartphone hält,
+             kann er dich hier sofort mit einem Tipp im Adressbuch speichern.
+             =================================================================== -->
+        <aside id="nfc-willkommen" class="nfc-willkommen" aria-label="Per NFC verbunden" hidden>
+            <div class="nfc-willkommen-innen">
+                <div class="nfc-willkommen-text">
+                    <span class="nfc-symbol" aria-hidden="true">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                            <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"></path>
+                            <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"></path>
+                            <path d="M12.91 4.1a15.91 15.91 0 0 1 .01 15.8"></path>
+                            <path d="M16.37 2a20.16 20.16 0 0 1 0 20"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <strong>Per NFC-Visitenkarte verbunden</strong>
+                        <span>Schön, dass wir uns kennengelernt haben — speichere mich direkt als Kontakt.</span>
+                    </div>
+                </div>
+                <div class="nfc-willkommen-aktionen">
+                    <button type="button" class="knopf knopf-primaer knopf-kompakt" id="nfc-banner-vcard">Kontakt speichern (.vcf)</button>
+                    <a href="#kontakt" class="knopf knopf-umriss knopf-kompakt">Direkt schreiben</a>
+                    <button type="button" class="nav-symbol-knopf" id="nfc-banner-schliessen" aria-label="Hinweis schließen">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===================================================================
              ABSCHNITT 1: HERO (Links: Botschaft + Typewriter | Rechts: 3D-Visitenkarte)
              Verbindet deine vertraute Hero-Struktur mit der interaktiven 3D-Karte.
              =================================================================== -->
@@ -504,7 +538,11 @@
 
     <!-- Dezente Fußzeile -->
     <footer class="fusszeile">
-        <p>&copy; <span id="aktuelles-jahr">2026</span> Jan — Handgecodet mit HTML, CSS &amp; JavaScript.</p>
+        <p>
+            &copy; <span id="aktuelles-jahr">2026</span> Jan — Handgecodet mit HTML, CSS &amp; JavaScript.
+            <span class="fusszeile-trenner" aria-hidden="true">·</span>
+            <a href="nfc-visitenkarte.html" class="fusszeile-link">NFC-Visitenkarte &amp; Chip-Setup</a>
+        </p>
     </footer>
 
     <!-- =======================================================================
