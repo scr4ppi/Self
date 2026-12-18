@@ -576,6 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initialisiereAutomatischenDunkelmodus();
     initialisiereNfcWillkommen();
+    initialisiereTechnikHintergrund();
     initialisiereSchreibmaschine();
     initialisiereVisitenkarte();
     initialisiereFokusBereich();
@@ -583,3 +584,56 @@ document.addEventListener('DOMContentLoaded', () => {
     initialisiereKontaktUndNavigation();
     initialisiereEinblenden();
 });
+
+
+/* =============================================================================
+   TECHNIK-HINTERGRUND: Sehr dezentes Netz aus langsam driftenden Punkten.
+   Pausiert bei "reduzierte Bewegung" und wenn der Tab nicht sichtbar ist.
+   ============================================================================= */
+function initialisiereTechnikHintergrund() {
+    const leinwand = document.getElementById('technik-hintergrund');
+    if (!leinwand) return;
+    const ctx = leinwand.getContext('2d');
+    const reduziert = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let breite, hoehe, punkte = [];
+
+    function anpassen() {
+        breite = leinwand.width = window.innerWidth;
+        hoehe = leinwand.height = window.innerHeight;
+        const anzahl = Math.min(70, Math.round(breite * hoehe / 22000));
+        punkte = Array.from({ length: anzahl }, () => ({
+            x: Math.random() * breite, y: Math.random() * hoehe,
+            vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25
+        }));
+    }
+
+    function zeichnen() {
+        ctx.clearRect(0, 0, breite, hoehe);
+        const dunkel = document.documentElement.getAttribute('data-thema') === 'dunkel';
+        const farbe = dunkel ? '147,197,253' : '37,99,235';
+        for (const p of punkte) {
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > breite) p.vx *= -1;
+            if (p.y < 0 || p.y > hoehe) p.vy *= -1;
+            ctx.fillStyle = `rgba(${farbe},0.28)`;
+            ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.283); ctx.fill();
+        }
+        // Linien zwischen nahen Punkten
+        for (let i = 0; i < punkte.length; i++) {
+            for (let k = i + 1; k < punkte.length; k++) {
+                const d = Math.hypot(punkte[i].x - punkte[k].x, punkte[i].y - punkte[k].y);
+                if (d < 140) {
+                    ctx.strokeStyle = `rgba(${farbe},${0.14 * (1 - d / 140)})`;
+                    ctx.beginPath(); ctx.moveTo(punkte[i].x, punkte[i].y);
+                    ctx.lineTo(punkte[k].x, punkte[k].y); ctx.stroke();
+                }
+            }
+        }
+        if (!reduziert && !document.hidden) requestAnimationFrame(zeichnen);
+    }
+
+    anpassen();
+    window.addEventListener('resize', anpassen);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !reduziert) zeichnen(); });
+    zeichnen();
+}

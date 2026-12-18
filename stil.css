@@ -151,7 +151,7 @@ body {
 section {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 5.5rem 2rem;
+    padding: 3.5rem 2rem;
 }
 
 .abschnitt-tag {
@@ -1242,3 +1242,13 @@ h2 {
 /* Fokus-Bereich: Vorschaubild ist ausgeblendet -> Karten nebeneinander */
 .fokus-raster { grid-template-columns: 1fr; }
 .fokus-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+
+/* --- Kompakteres Layout (weniger Weißfläche) --- */
+.hero { min-height: auto; padding-top: 6rem; padding-bottom: 2rem; }
+h2 { margin-bottom: 1.6rem; }
+.fusszeile { padding-top: .5rem; padding-bottom: 1.5rem; }
+@media (max-width: 680px) { section { padding: 2.5rem 1.25rem; } }
+
+/* --- Animierter Technik-Hintergrund --- */
+#technik-hintergrund { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, header, footer, .nav-wrapper { position: relative; z-index: 1; }
