@@ -16,7 +16,21 @@
 -->
 <html lang="de">
 <head>
+    <!-- ZUGANGSSCHUTZ: Seite bleibt unsichtbar, bis der PIN stimmt (nur Sichtschutz, keine echte Sicherheit) -->
+    <style>
+        html.gesperrt body > *:not(#pin-sperre) { display: none !important; }
+        #pin-sperre { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #f4f7fb; font-family: 'Outfit', system-ui, sans-serif; z-index: 9999; }
+        #pin-sperre form { background: #fff; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 40px rgba(15,23,42,.12); text-align: center; max-width: 320px; width: 90%; }
+        #pin-sperre input { width: 100%; padding: .8rem; margin: 1rem 0 .6rem; font-size: 1.2rem; text-align: center; letter-spacing: .3em; border: 1px solid #cbd5e1; border-radius: 12px; }
+        #pin-sperre button { width: 100%; padding: .8rem; border: 0; border-radius: 12px; background: #2563eb; color: #fff; font-weight: 600; font-size: 1rem; cursor: pointer; }
+        #pin-fehler { color: #dc2626; font-size: .9rem; min-height: 1.2em; }
+    </style>
+    <script>
+        // Sperre sofort setzen, außer die Sitzung wurde schon entsperrt
+        if (sessionStorage.getItem('jan_nfc_frei') !== '1') document.documentElement.classList.add('gesperrt');
+    </script>
     <meta charset="UTF-8">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jan | NFC-Visitenkarte &amp; Chip-Setup</title>
     <meta name="description" content="Physische NFC-Visitenkarte von Jan — 3D-Vorschau, druckfertige 85×55 mm Vorlagen und NFC-Chip-Konfiguration (NTAG215/216).">
@@ -485,6 +499,36 @@
     </style>
 </head>
 <body>
+    <!-- PIN-Abfrage -->
+    <div id="pin-sperre" hidden>
+        <form id="pin-formular">
+            <h2>Geschützter Bereich</h2>
+            <input id="pin-eingabe" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" aria-label="PIN">
+            <div id="pin-fehler" role="alert"></div>
+            <button type="submit">Entsperren</button>
+        </form>
+    </div>
+    <script>
+        // Vergleicht den SHA-256-Hash der Eingabe mit dem hinterlegten Hash (der PIN selbst steht nicht im Code)
+        (function () {
+            const HASH = "9aae60a52083e1cea9f41e9a4af96ddc11dd669be72c4e9b17f0b3aed65472ff";
+            const sperre = document.getElementById('pin-sperre');
+            if (!document.documentElement.classList.contains('gesperrt')) return;
+            sperre.hidden = false;
+            document.getElementById('pin-formular').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const daten = new TextEncoder().encode('jan-nfc:' + document.getElementById('pin-eingabe').value.trim());
+                const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', daten))).map(b => b.toString(16).padStart(2, '0')).join('');
+                if (hash === HASH) {
+                    sessionStorage.setItem('jan_nfc_frei', '1');
+                    document.documentElement.classList.remove('gesperrt');
+                    sperre.remove();
+                } else {
+                    document.getElementById('pin-fehler').textContent = 'Falscher PIN';
+                }
+            });
+        })();
+    </script>
     <div class="oberflaechen-textur" aria-hidden="true"></div>
 
     <!-- Schwebende Navigation mit Rückweg zur Hauptseite -->

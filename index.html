@@ -84,7 +84,6 @@
             <!-- Navigationslinks -->
             <div class="nav-links">
                 <a href="#fokus">Fokus</a>
-                <a href="#projekte">Projekte</a>
                 <a href="#leistungen">Leistungen</a>
                 <a href="#kontakt">Kontakt</a>
             </div>
@@ -137,7 +136,6 @@
         <!-- Mobiles Ausklapp-Menü -->
         <div id="mobil-menue" class="mobil-menue" hidden>
             <a href="#fokus" class="mobil-link">Fokus</a>
-            <a href="#projekte" class="mobil-link">Projekte</a>
             <a href="#leistungen" class="mobil-link">Leistungen</a>
             <a href="#kontakt" class="mobil-link">Kontakt</a>
         </div>
@@ -202,8 +200,8 @@
                     </p>
 
                     <div class="knopf-gruppe">
-                        <a href="#projekte" class="knopf knopf-primaer">
-                            <span>Projekte ansehen</span>
+                        <a href="#leistungen" class="knopf knopf-primaer">
+                            <span>Leistungen ansehen</span>
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                 <line x1="5" y1="12" x2="19" y2="12"></line>
                                 <polyline points="12 5 19 12 12 19"></polyline>
@@ -229,7 +227,7 @@
                                     -->
                                     <div class="profil-rahmen profil-rahmen-karte">
                                         <img
-                                            src="bilder/profil-platzhalter.svg"
+                                            src="bilder/profil.webp"
                                             alt="Profilbild von Jan"
                                             class="profil-foto"
                                             id="profil-bild-karte"
@@ -356,7 +354,8 @@
                 </div>
 
                 <!-- Rechte Spalte: Mitlaufendes Vorschaubild -->
-                <div class="fokus-vorschau">
+                <!-- AUSGEBLENDET (zeigte Beispielprojekte); "hidden" entfernen zum Reaktivieren -->
+                <div class="fokus-vorschau" hidden>
                     <img id="fokus-bild" src="bilder/projekt-corporate.jpg" alt="Moderne B2B Firmenwebsite">
                 </div>
             </div>
@@ -365,7 +364,8 @@
         <!-- ===================================================================
              ABSCHNITT 3: AUSGEWÄHLTE ARBEITEN (Klick öffnet Großansicht)
              =================================================================== -->
-        <section id="projekte" class="abschnitt einblenden">
+        <!-- AUSGEBLENDET: zum Wieder-Einblenden das Attribut "hidden" entfernen und Nav-Links ergänzen -->
+        <section id="projekte" class="abschnitt einblenden" hidden>
             <span class="abschnitt-tag">Showcase</span>
             <h2>Ausgewählte Arbeiten</h2>
 
@@ -467,7 +467,7 @@
                     <!-- Persönliches Portrait im Kontaktbereich (wird ebenfalls auf bilder/profil.jpg umgestellt) -->
                     <div class="profil-rahmen profil-rahmen-kontakt">
                         <img
-                            src="bilder/profil-platzhalter.svg"
+                            src="bilder/profil.webp"
                             alt="Jan — Direkter Ansprechpartner"
                             class="profil-foto"
                             id="profil-bild-kontakt"
@@ -540,8 +540,7 @@
     <footer class="fusszeile">
         <p>
             &copy; <span id="aktuelles-jahr">2026</span> Jan — Handgecodet mit HTML, CSS &amp; JavaScript.
-            <span class="fusszeile-trenner" aria-hidden="true">·</span>
-            <a href="nfc-visitenkarte.html" class="fusszeile-link">NFC-Visitenkarte &amp; Chip-Setup</a>
+            <!-- Link zur NFC-Seite bewusst entfernt (nicht öffentlich verlinkt) -->
         </p>
     </footer>
 

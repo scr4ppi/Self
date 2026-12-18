@@ -81,7 +81,7 @@ function initialisiereAutomatischenDunkelmodus() {
 
         // Browser-Adressleiste auf Smartphones farblich anpassen
         if (metaFarbe) {
-            metaFarbe.setAttribute('content', thema === 'dunkel' ? '#0b1120' : '#f8fafc');
+            metaFarbe.setAttribute('content', thema === 'dunkel' ? '#172033' : '#f8fafc');
         }
 
         // Zeigt auf der 3D-Visitenkarte dezent an, ob der Modus automatisch erkannt wurde

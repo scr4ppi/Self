@@ -21,7 +21,7 @@
    greift automatisch der dunkle Schiefer-Modus darunter.
    ============================================================================= */
 :root {
-    --hintergrund: #f8fafc;               /* Sanftes, helles Grau-Blau */
+    --hintergrund: #fbfdff;               /* Sanftes, helles Grau-Blau */
     --text: #0f172a;                      /* Tiefes Schiefer-Schwarz */
     --text-hell: #475569;                 /* Klar lesbarer Sekundärtext */
     --primaer: #2563eb;                   /* Strahlendes, professionelles Blau */
@@ -56,20 +56,20 @@
 
 /* Automatischer Dunkelmodus (wird über data-thema="dunkel" aktiv) */
 [data-thema="dunkel"] {
-    --hintergrund: #0b1120;               /* Edles tiefes Nacht-Schiefer */
+    --hintergrund: #172033;               /* Edles tiefes Nacht-Schiefer */
     --text: #f1f5f9;
-    --text-hell: #94a3b8;
+    --text-hell: #aab6c9;
     --primaer: #3b82f6;                   /* Klares Saphirblau mit hohem Kontrast */
     --primaer-hover: #60a5fa;
     --primaer-sanft: rgba(59, 130, 246, 0.15);
     --erfolg: #10b981;
     --erfolg-sanft: rgba(16, 185, 129, 0.15);
 
-    --karte: #111827;
-    --nav-hintergrund: rgba(17, 24, 39, 0.86);
-    --rahmen: rgba(148, 163, 184, 0.16);
+    --karte: #1f2a40;
+    --nav-hintergrund: rgba(31, 42, 64, 0.88);
+    --rahmen: rgba(148, 163, 184, 0.22);
     --rahmen-stark: rgba(148, 163, 184, 0.30);
-    --hover-flaeche: #1e293b;
+    --hover-flaeche: #2a3752;
 
     /* Logo invertiert sich im Dunkelmodus sauber für beste Erkennbarkeit */
     --logo-flaeche: #f1f5f9;
@@ -77,25 +77,25 @@
     --logo-detail: #64748b;
     --logo-punkt: #2563eb;
 
-    --schatten-nav: 0 8px 28px rgba(0, 0, 0, 0.40);
-    --schatten-karte: 0 4px 14px rgba(0, 0, 0, 0.35),
-                      0 22px 48px rgba(0, 0, 0, 0.45);
+    --schatten-nav: 0 8px 28px rgba(0, 0, 0, 0.28);
+    --schatten-karte: 0 4px 14px rgba(0, 0, 0, 0.25),
+                      0 22px 48px rgba(0, 0, 0, 0.30);
     --glanz-farbe: rgba(255, 255, 255, 0.08);
 }
 
 /* Reiner CSS-Fallback für den Fall, dass JavaScript deaktiviert ist */
 @media (prefers-color-scheme: dark) {
     :root:not([data-thema="hell"]) {
-        --hintergrund: #0b1120;
+        --hintergrund: #172033;
         --text: #f1f5f9;
-        --text-hell: #94a3b8;
+        --text-hell: #aab6c9;
         --primaer: #3b82f6;
         --primaer-hover: #60a5fa;
-        --karte: #111827;
-        --nav-hintergrund: rgba(17, 24, 39, 0.86);
-        --rahmen: rgba(148, 163, 184, 0.16);
+        --karte: #1f2a40;
+        --nav-hintergrund: rgba(31, 42, 64, 0.88);
+        --rahmen: rgba(148, 163, 184, 0.22);
         --rahmen-stark: rgba(148, 163, 184, 0.30);
-        --hover-flaeche: #1e293b;
+        --hover-flaeche: #2a3752;
         --logo-flaeche: #f1f5f9;
         --logo-strich: #0f172a;
     }
@@ -1238,3 +1238,7 @@ h2 {
         padding: 2.4rem 1.4rem;
     }
 }
+
+/* Fokus-Bereich: Vorschaubild ist ausgeblendet -> Karten nebeneinander */
+.fokus-raster { grid-template-columns: 1fr; }
+.fokus-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
